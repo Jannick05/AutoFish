@@ -53,7 +53,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          STAMP=$(unzip -p build/libs/mecraftplus-release.jar assets/mecraftplus/build.txt)
+          STAMP=$(unzip -p build/libs/mecraftplus-release.jar mecraftplus-build.txt)
           cd build/libs
           sha256sum mecraftplus-release.jar > mecraftplus-release.jar.sha256
           gh release create "build-$STAMP" mecraftplus-release.jar mecraftplus-release.jar.sha256 --repo "$GITHUB_REPOSITORY" --title "MeCraft+ $STAMP" --notes "Automatisk build." --latest

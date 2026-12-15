@@ -63,7 +63,7 @@ public final class Updater {
 
   /** Tidsstemplet fra den installerede jar (0, hvis det mangler, fx i et udviklingsmiljø). */
   static long localStamp() {
-    try (InputStream in = Updater.class.getResourceAsStream("/assets/mecraftplus/build.txt")) {
+    try (InputStream in = Updater.class.getResourceAsStream("/mecraftplus-build.txt")) {
       if (in == null) return 0L;
       return Long.parseLong(new String(in.readAllBytes(), StandardCharsets.UTF_8).trim());
     } catch (IOException | NumberFormatException e) {
@@ -78,6 +78,23 @@ public final class Updater {
     } catch (IOException | NumberFormatException e) {
       return 0L;
     }
+  }
+
+  /** Den jar, der kører nu (hvad den end hedder, og hvor den end ligger). Ellers addons-mappens standardfil, hvis den findes. */
+  private static Path installedJar() {
+    try {
+      java.net.URL location = Updater.class.getProtectionDomain().getCodeSource().getLocation();
+      String text = location.toString();
+      if (text.startsWith("jar:")) text = text.substring(4);
+      int bang = text.indexOf("!/");
+      if (bang >= 0) text = text.substring(0, bang);
+      Path path = Path.of(URI.create(text));
+      if (Files.isRegularFile(path) && path.getFileName().toString().toLowerCase().endsWith(".jar")) return path;
+    } catch (Exception ignored) {
+      // falder tilbage nedenfor
+    }
+    Path fallback = Constants.Files.ADDONS.resolve(JAR_ASSET);
+    return Files.isRegularFile(fallback) ? fallback : null;
   }
 
   private static void check() {
@@ -190,7 +207,8 @@ public final class Updater {
     try {
       long pending = readPendingStamp();
       if (pending <= localStamp()) return;
-      Path target = Constants.Files.ADDONS.resolve(JAR_ASSET);
+      Path target = installedJar();
+      if (target == null) return;
       Path source = pendingJar();
       boolean windows = System.getProperty("os.name", "").toLowerCase().contains("win");
       Path script = dir().resolve(windows ? "apply.bat" : "apply.sh");

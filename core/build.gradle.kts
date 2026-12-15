@@ -17,10 +17,12 @@ val buildStamp = SimpleDateFormat("yyyyMMddHHmmss").format(Date())
 val generateBuildInfo = tasks.register("generateBuildInfo") {
     outputs.dir(buildInfoDir)
     doLast {
-        val file = buildInfoDir.get().asFile.resolve("assets/mecraftplus/build.txt")
+        val file = buildInfoDir.get().asFile.resolve("mecraftplus-build.txt")
         file.parentFile.mkdirs()
         file.writeText(buildStamp)
     }
 }
-sourceSets.named("main") { resources.srcDir(buildInfoDir) }
-tasks.named("processResources") { dependsOn(generateBuildInfo) }
+tasks.named<Copy>("processResources") {
+    dependsOn(generateBuildInfo)
+    from(buildInfoDir) { include("mecraftplus-build.txt") }
+}

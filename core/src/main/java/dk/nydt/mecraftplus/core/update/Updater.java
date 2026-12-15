@@ -223,9 +223,15 @@ public final class Updater {
             + "  n=$((n+1)); sleep 3\ndone\nrm -f '" + pendingStamp() + "'\n";
       }
       Files.writeString(script, body);
-      ProcessBuilder builder = windows
-          ? new ProcessBuilder("cmd", "/c", "start", "", "/min", script.toString())
-          : new ProcessBuilder("sh", script.toString());
+      ProcessBuilder builder;
+      if (windows) {
+        // Et lille VBScript starter scriptet uden synligt vindue.
+        Path vbs = dir().resolve("launch.vbs");
+        Files.writeString(vbs, "CreateObject(\"WScript.Shell\").Run \"\"\"" + script + "\"\"\", 0, False\r\n");
+        builder = new ProcessBuilder("wscript.exe", "//B", "//Nologo", vbs.toString());
+      } else {
+        builder = new ProcessBuilder("sh", script.toString());
+      }
       builder.directory(dir().toFile());
       builder.start();
     } catch (IOException | RuntimeException ignored) {

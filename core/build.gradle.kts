@@ -1,5 +1,6 @@
 import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.TimeZone
 import net.labymod.labygradle.common.extension.LabyModAnnotationProcessorExtension.ReferenceType
 
 dependencies {
@@ -13,7 +14,7 @@ labyModAnnotationProcessor {
 
 // Stempel (tidspunkt) i jar'en, så opdatereren kan se, om en release er nyere end den installerede.
 val buildInfoDir = layout.buildDirectory.dir("generated/buildinfo")
-val buildStamp = SimpleDateFormat("yyyyMMddHHmmss").format(Date())
+val buildStamp = SimpleDateFormat("yyyyMMddHHmmss").apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())
 val generateBuildInfo = tasks.register("generateBuildInfo") {
     outputs.dir(buildInfoDir)
     doLast {

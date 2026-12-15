@@ -13,12 +13,12 @@ import net.labymod.api.util.MethodOrder;
 public class VanishCheckerSubConfiguration extends Config {
 
   @KeyBindSetting
-  @SpriteSlot(x = 1, y = 6, size = 16)
+  @SpriteSlot(x = 5, y = 5, size = 16)
   private final ConfigProperty<Key> key = new ConfigProperty<>(Key.NONE);
 
   @MethodOrder(after = "key")
   @ButtonSetting(text = "Tjek nu")
-  @SpriteSlot(x = 1, y = 6, size = 16)
+  @SpriteSlot(x = 6, y = 5, size = 16)
   public void check() {
     VanishChecker.run();
   }

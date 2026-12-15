@@ -12,20 +12,20 @@ public final class Icons {
   }
 
   public static Icon rodBreak() {
-    return at(5, 1);
+    return at(2, 3);
   }
 
   public static Icon noRod() {
-    return at(0, 1);
+    return at(3, 3);
   }
 
   public static Icon inventoryFull() {
-    return at(6, 1);
+    return at(5, 3);
   }
 
   /** Enderøje: Vanish Checker. */
   public static Icon vanish() {
-    return at(0, 6);
+    return at(3, 0);
   }
 
   private static Icon at(int x, int y) {

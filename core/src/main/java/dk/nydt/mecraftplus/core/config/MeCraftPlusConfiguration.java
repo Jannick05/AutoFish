@@ -22,7 +22,7 @@ public class MeCraftPlusConfiguration extends AddonConfig {
 
   /** Henter nye versioner fra GitHub og lægger dem på plads, når spillet lukker. */
   @SwitchSetting
-  @SpriteSlot(x = 1, y = 3, size = 16)
+  @SpriteSlot(x = 7, y = 0, size = 16)
   private final ConfigProperty<Boolean> autoUpdate = new ConfigProperty<>(true);
 
   /** Kategori: AutoFish. */
@@ -30,19 +30,19 @@ public class MeCraftPlusConfiguration extends AddonConfig {
   private final AutoFishSubConfiguration autofish = new AutoFishSubConfiguration();
 
   /** Kategori: Farver (armor og sværd). */
-  @SpriteSlot(x = 3, y = 0, size = 16)
+  @SpriteSlot(x = 2, y = 0, size = 16)
   private final ColorsSubConfiguration colors = new ColorsSubConfiguration();
 
   /** Kategori: Vanish Checker. */
-  @SpriteSlot(x = 0, y = 6, size = 16)
+  @SpriteSlot(x = 3, y = 0, size = 16)
   private final VanishCheckerSubConfiguration vanish = new VanishCheckerSubConfiguration();
 
   /** Kategori: Widgets (vis/skjul med tast). */
-  @SpriteSlot(x = 5, y = 0, size = 16)
+  @SpriteSlot(x = 4, y = 0, size = 16)
   private final WidgetsSubConfiguration widgets = new WidgetsSubConfiguration();
 
   /** Kategori: Beskeder. */
-  @SpriteSlot(x = 2, y = 0, size = 16)
+  @SpriteSlot(x = 5, y = 0, size = 16)
   private final MessagesSubConfiguration messages = new MessagesSubConfiguration();
 
   @Override
@@ -77,7 +77,7 @@ public class MeCraftPlusConfiguration extends AddonConfig {
   /** Knap direkte i menuen: åbner skærmen med alt, der er fanget. */
   @MethodOrder(after = "messages")
   @ActivitySetting
-  @SpriteSlot(x = 4, y = 0, size = 16)
+  @SpriteSlot(x = 6, y = 0, size = 16)
   public Activity stats() {
     return new StatsActivity();
   }

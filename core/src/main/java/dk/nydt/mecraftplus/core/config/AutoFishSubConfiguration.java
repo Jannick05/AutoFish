@@ -13,27 +13,27 @@ public class AutoFishSubConfiguration extends Config {
 
   /** Kontakten har selv en tast ("hotkey"), så tænd/sluk og tast er ét og samme. */
   @SwitchSetting(hotkey = true)
-  @SpriteSlot(x = 0, y = 3, size = 16)
+  @SpriteSlot(x = 0, y = 0, size = 16)
   private final ConfigProperty<Boolean> enabled = new ConfigProperty<>(true);
 
   // --- Tider (undermenu) ---
   @SettingRequires("enabled")
-  @SpriteSlot(x = 1, y = 3, size = 16)
+  @SpriteSlot(x = 0, y = 1, size = 16)
   private final TimingsSubConfiguration timings = new TimingsSubConfiguration();
 
   // --- Stænger ---
   @SettingSection("rods")
   @SettingRequires("enabled")
   @SwitchSetting
-  @SpriteSlot(x = 0, y = 4, size = 16)
+  @SpriteSlot(x = 1, y = 3, size = 16)
   private final ConfigProperty<Boolean> useSplitRods = new ConfigProperty<>(true);
 
   @SettingRequires("enabled")
   @SwitchSetting
-  @SpriteSlot(x = 0, y = 1, size = 16)
+  @SpriteSlot(x = 3, y = 3, size = 16)
   private final ConfigProperty<Boolean> stopWithoutNormalRod = new ConfigProperty<>(true);
 
-  @SpriteSlot(x = 1, y = 4, size = 16)
+  @SpriteSlot(x = 6, y = 2, size = 16)
   @SwitchSetting
   private final ConfigProperty<Boolean> lockLureReel = new ConfigProperty<>(true);
 
@@ -41,13 +41,13 @@ public class AutoFishSubConfiguration extends Config {
   @SettingSection("realism")
   @SettingRequires("enabled")
   @SliderSetting(min = 0, max = 50)
-  @SpriteSlot(x = 2, y = 4, size = 16)
+  @SpriteSlot(x = 5, y = 2, size = 16)
   private final ConfigProperty<Integer> missChancePercent = new ConfigProperty<>(4);
 
   // --- Auto-drop (undermenu): smid valgte fangster automatisk ---
   @SettingSection("drop")
   @SettingRequires("enabled")
-  @SpriteSlot(x = 6, y = 1, size = 16)
+  @SpriteSlot(x = 7, y = 2, size = 16)
   private final DropSubConfiguration drop = new DropSubConfiguration();
 
   public ConfigProperty<Boolean> enabled() {

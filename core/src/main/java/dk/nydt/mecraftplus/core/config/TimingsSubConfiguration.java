@@ -12,34 +12,34 @@ public class TimingsSubConfiguration extends Config {
 
   @SettingSection("reaction")
   @SliderSetting(min = 0, max = 500)
-  @SpriteSlot(x = 2, y = 3, size = 16)
+  @SpriteSlot(x = 3, y = 1, size = 16)
   private final ConfigProperty<Integer> reactionMinMs = new ConfigProperty<>(115);
 
   @SliderSetting(min = 0, max = 500)
-  @SpriteSlot(x = 3, y = 3, size = 16)
+  @SpriteSlot(x = 4, y = 1, size = 16)
   private final ConfigProperty<Integer> reactionMaxMs = new ConfigProperty<>(235);
 
   @SettingSection("switching")
   @SliderSetting(min = 0, max = 3000)
-  @SpriteSlot(x = 4, y = 3, size = 16)
+  @SpriteSlot(x = 6, y = 1, size = 16)
   private final ConfigProperty<Integer> switchMinMs = new ConfigProperty<>(200);
 
   @SliderSetting(min = 0, max = 3000)
-  @SpriteSlot(x = 5, y = 3, size = 16)
+  @SpriteSlot(x = 7, y = 1, size = 16)
   private final ConfigProperty<Integer> switchMaxMs = new ConfigProperty<>(400);
 
   @SettingSection("recast")
   @SliderSetting(min = 200, max = 5000)
-  @SpriteSlot(x = 6, y = 3, size = 16)
+  @SpriteSlot(x = 1, y = 2, size = 16)
   private final ConfigProperty<Integer> recastMinMs = new ConfigProperty<>(200);
 
   @SliderSetting(min = 200, max = 5000)
-  @SpriteSlot(x = 7, y = 3, size = 16)
+  @SpriteSlot(x = 2, y = 2, size = 16)
   private final ConfigProperty<Integer> recastMaxMs = new ConfigProperty<>(340);
 
   @SettingSection("session")
   @SliderSetting(min = 1, max = 120)
-  @SpriteSlot(x = 5, y = 0, size = 16)
+  @SpriteSlot(x = 2, y = 1, size = 16)
   private final ConfigProperty<Integer> sessionTimeoutMinutes = new ConfigProperty<>(15);
 
   public TimingsSubConfiguration() {

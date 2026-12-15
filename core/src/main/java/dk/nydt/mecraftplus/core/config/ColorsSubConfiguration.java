@@ -8,10 +8,10 @@ import net.labymod.api.util.Color;
 /** Farver rustning (Protection) og sværd (Sharpness), i hver sin undermenu. */
 public class ColorsSubConfiguration extends Config {
 
-  @SpriteSlot(x = 7, y = 1, size = 16)
+  @SpriteSlot(x = 4, y = 4, size = 16)
   private final ArmorColorsSubConfiguration armor = new ArmorColorsSubConfiguration();
 
-  @SpriteSlot(x = 0, y = 2, size = 16)
+  @SpriteSlot(x = 1, y = 5, size = 16)
   private final SwordColorsSubConfiguration sword = new SwordColorsSubConfiguration();
 
   // Genveje, så farvelogikken kan læse indstillingerne direkte.

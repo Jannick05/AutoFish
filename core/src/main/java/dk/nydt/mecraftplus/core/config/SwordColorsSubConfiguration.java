@@ -15,44 +15,44 @@ import dk.nydt.mecraftplus.core.config.materials.IronSwordColors;
 public class SwordColorsSubConfiguration extends Config {
 
   @SwitchSetting
-  @SpriteSlot(x = 7, y = 4, size = 16)
+  @SpriteSlot(x = 0, y = 0, size = 16)
   private final ConfigProperty<Boolean> enabled = new ConfigProperty<>(true);
 
   @DropdownSetting
   @SettingRequires("enabled")
-  @SpriteSlot(x = 1, y = 2, size = 16)
+  @SpriteSlot(x = 7, y = 3, size = 16)
   private final ConfigProperty<ArmorTargetEnum> target = new ConfigProperty<>(ArmorTargetEnum.ALL);
 
   // Visning: hvor farven vises
   @SettingSection("display")
   @SwitchSetting
   @SettingRequires("enabled")
-  @SpriteSlot(x = 3, y = 5, size = 16)
+  @SpriteSlot(x = 0, y = 4, size = 16)
   private final ConfigProperty<Boolean> inventory = new ConfigProperty<>(true);
 
   @SwitchSetting
   @SettingRequires("enabled")
-  @SpriteSlot(x = 2, y = 2, size = 16)
+  @SpriteSlot(x = 1, y = 4, size = 16)
   private final ConfigProperty<Boolean> frames = new ConfigProperty<>(true);
 
   @SwitchSetting
   @SettingRequires("enabled")
-  @SpriteSlot(x = 4, y = 5, size = 16)
+  @SpriteSlot(x = 2, y = 4, size = 16)
   private final ConfigProperty<Boolean> dropped = new ConfigProperty<>(true);
 
   @SwitchSetting
   @SettingRequires("enabled")
-  @SpriteSlot(x = 5, y = 5, size = 16)
+  @SpriteSlot(x = 3, y = 4, size = 16)
   private final ConfigProperty<Boolean> border = new ConfigProperty<>(false);
 
   // Materialer: farver og til/fra pr. type
   @SettingSection("materials")
   @SettingRequires("enabled")
-  @SpriteSlot(x = 0, y = 2, size = 16)
+  @SpriteSlot(x = 2, y = 5, size = 16)
   private final IronSwordColors ironSword = new IronSwordColors();
 
   @SettingRequires("enabled")
-  @SpriteSlot(x = 7, y = 2, size = 16)
+  @SpriteSlot(x = 3, y = 5, size = 16)
   private final DiamondSwordColors diamondSword = new DiamondSwordColors();
 
   public ConfigProperty<Boolean> enabled() {

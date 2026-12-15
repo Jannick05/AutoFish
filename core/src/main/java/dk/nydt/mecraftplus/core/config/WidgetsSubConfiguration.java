@@ -9,11 +9,11 @@ import net.labymod.api.configuration.loader.property.ConfigProperty;
 public class WidgetsSubConfiguration extends Config {
 
   @SwitchSetting(hotkey = true)
-  @SpriteSlot(x = 1, y = 0, size = 16)
+  @SpriteSlot(x = 6, y = 0, size = 16)
   private final ConfigProperty<Boolean> showStats = new ConfigProperty<>(true);
 
   @SwitchSetting(hotkey = true)
-  @SpriteSlot(x = 1, y = 3, size = 16)
+  @SpriteSlot(x = 4, y = 5, size = 16)
   private final ConfigProperty<Boolean> showDebug = new ConfigProperty<>(true);
 
   public ConfigProperty<Boolean> showStats() {

@@ -50,7 +50,7 @@ public final class Updater {
   }
 
   private static Path dir() {
-    return Constants.Files.LABYMOD_DIRECTORY.resolve("mecraftplus-update");
+    return Constants.Files.LABYMOD_DIRECTORY.resolve("mecraftplus-update").toAbsolutePath().normalize();
   }
 
   private static Path pendingJar() {
@@ -209,6 +209,7 @@ public final class Updater {
       if (pending <= localStamp()) return;
       Path target = installedJar();
       if (target == null) return;
+      target = target.toAbsolutePath().normalize();
       Path source = pendingJar();
       boolean windows = System.getProperty("os.name", "").toLowerCase().contains("win");
       Path script = dir().resolve(windows ? "apply.bat" : "apply.sh");

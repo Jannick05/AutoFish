@@ -17,6 +17,7 @@ val buildInfoDir = layout.buildDirectory.dir("generated/buildinfo")
 val buildStamp = SimpleDateFormat("yyyyMMddHHmmss").apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())
 val generateBuildInfo = tasks.register("generateBuildInfo") {
     outputs.dir(buildInfoDir)
+    outputs.upToDateWhen { false }
     doLast {
         val file = buildInfoDir.get().asFile.resolve("mecraftplus-build.txt")
         file.parentFile.mkdirs()

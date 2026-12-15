@@ -1,0 +1,7 @@
+minecraft-union-lock 1
+version 1.21.11 1.21.11
+net/minecraft/world/item/Item 1.21.11
+net/minecraft/world/item/ItemStack 1.21.11
+net/minecraft/world/item/ItemStack.is(Lnet/minecraft/world/item/Item;)Z 1.21.11
+net/minecraft/world/item/Items 1.21.11
+net/minecraft/world/item/Items.FISHING_ROD:Lnet/minecraft/world/item/Item; 1.21.11

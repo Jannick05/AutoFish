@@ -1,0 +1,18 @@
+minecraft-union-lock 1
+version 1.21.11 1.21.11
+net/minecraft/client/Minecraft 1.21.11
+net/minecraft/client/Minecraft.getConnection()Lnet/minecraft/client/multiplayer/ClientPacketListener; 1.21.11
+net/minecraft/client/Minecraft.getInstance()Lnet/minecraft/client/Minecraft; 1.21.11
+net/minecraft/client/multiplayer/ClientCommonPacketListenerImpl 1.21.11
+net/minecraft/client/multiplayer/ClientCommonPacketListenerImpl.send(Lnet/minecraft/network/protocol/Packet;)V 1.21.11
+net/minecraft/client/multiplayer/ClientPacketListener 1.21.11
+net/minecraft/client/multiplayer/ClientPacketListener.getOnlinePlayers()Ljava/util/Collection; 1.21.11
+net/minecraft/client/multiplayer/PlayerInfo 1.21.11
+net/minecraft/client/multiplayer/PlayerInfo.getProfile()Lcom/mojang/authlib/GameProfile; 1.21.11
+net/minecraft/network/protocol/Packet 1.21.11
+net/minecraft/network/protocol/game/ClientboundCommandSuggestionsPacket 1.21.11
+net/minecraft/network/protocol/game/ClientboundCommandSuggestionsPacket.id()I 1.21.11
+net/minecraft/network/protocol/game/ClientboundCommandSuggestionsPacket.toSuggestions()Lcom/mojang/brigadier/suggestion/Suggestions; 1.21.11
+net/minecraft/network/protocol/game/ServerboundCommandSuggestionPacket 1.21.11
+net/minecraft/util/thread/BlockableEventLoop 1.21.11
+net/minecraft/util/thread/BlockableEventLoop.execute(Ljava/lang/Runnable;)V 1.21.11

@@ -1,0 +1,19 @@
+minecraft-union-lock 1
+version 1.21.11 1.21.11
+net/minecraft/client/Minecraft 1.21.11
+net/minecraft/client/Minecraft.getInstance()Lnet/minecraft/client/Minecraft; 1.21.11
+net/minecraft/client/multiplayer/ClientPacketListener 1.21.11
+net/minecraft/client/multiplayer/ClientPacketListener.handleCommandSuggestions(Lnet/minecraft/network/protocol/game/ClientboundCommandSuggestionsPacket;)V 1.21.11
+net/minecraft/client/multiplayer/ClientPacketListener.handleLogin(Lnet/minecraft/network/protocol/game/ClientboundLoginPacket;)V 1.21.11
+net/minecraft/client/multiplayer/ClientPacketListener.handleSystemChat(Lnet/minecraft/network/protocol/game/ClientboundSystemChatPacket;)V 1.21.11
+net/minecraft/network/chat/Component 1.21.11
+net/minecraft/network/chat/Component.getString()Ljava/lang/String; 1.21.11
+net/minecraft/network/chat/FormattedText 1.21.11
+net/minecraft/network/chat/FormattedText.getString()Ljava/lang/String; 1.21.11
+net/minecraft/network/protocol/game/ClientboundCommandSuggestionsPacket 1.21.11
+net/minecraft/network/protocol/game/ClientboundLoginPacket 1.21.11
+net/minecraft/network/protocol/game/ClientboundSystemChatPacket 1.21.11
+net/minecraft/network/protocol/game/ClientboundSystemChatPacket.content()Lnet/minecraft/network/chat/Component; 1.21.11
+net/minecraft/network/protocol/game/ClientboundSystemChatPacket.overlay()Z 1.21.11
+net/minecraft/util/thread/BlockableEventLoop 1.21.11
+net/minecraft/util/thread/BlockableEventLoop.isSameThread()Z 1.21.11

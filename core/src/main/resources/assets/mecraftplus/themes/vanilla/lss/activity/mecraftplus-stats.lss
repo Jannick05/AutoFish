@@ -1,0 +1,66 @@
+.stats-root {
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  padding: 6;
+}
+
+.stats-title {
+  left: 0;
+  top: 0;
+  height: 16;
+}
+
+.stats-head {
+  left: 0;
+  top: 18;
+  width: 100%;
+  height: 12;
+}
+
+.stats-scroll {
+  left: 0;
+  top: 32;
+  right: 0;
+  bottom: 0;
+}
+
+.stats-list {
+  width: 100%;
+  height: fit-content;
+  space-between-entries: 2;
+}
+
+.stats-row {
+  width: 100%;
+  height: 18;
+}
+
+.stats-section {
+  margin-top: 6;
+  height: 12;
+}
+
+.stats-empty {
+  margin-top: 6;
+}
+
+.col-icon {
+  width: 20;
+  height: 18;
+}
+
+.item-icon {
+  width: 16;
+  height: 16;
+  top: 1;
+}
+
+.col-name {
+  width: 170;
+}
+
+.col-number {
+  width: 80;
+}

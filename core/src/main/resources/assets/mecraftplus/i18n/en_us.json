@@ -1,0 +1,551 @@
+{
+  "mecraftplus": {
+    "settings": {
+      "name": "MeCraft+",
+      "enabled": {
+        "name": "MeCraft+ aktiveret",
+        "description": "Hovedkontakt. Slås den fra, er alle funktioner i addonet slået fra."
+      },
+      "autoUpdate": {
+        "name": "Opdater automatisk",
+        "description": "Tjekker GitHub for en nyere version, når spillet starter, og henter den. Den bliver aktiv, næste gang du har genstartet spillet."
+      },
+      "autofish": {
+        "name": "AutoFish",
+        "description": "Fisker automatisk for dig: hal ind ved bid, skift stang og kast igen.",
+        "enabled": {
+          "name": "AutoFish aktiveret",
+          "description": "Slår hele AutoFish til eller fra. Resten af indstillingerne her låses, når den er fra. Du kan også give kontakten en tast, så den tænder/slukker i spillet."
+        },
+        "useSplitRods": {
+          "name": "Brug to stænger",
+          "description": "Kast med din Lure 3-stang, men hal ind med en normal stang, så Lure-stangen ikke mister holdbarhed. Alle stænger undtagen Lure 3 tæller som normale."
+        },
+        "stopWithoutNormalRod": {
+          "name": "Stop uden normal stang",
+          "description": "Stopper AutoFish, hvis der ikke er flere normale fiskestænger i hotbaren. Kræver \"Brug to stænger\"."
+        },
+        "lockLureReel": {
+          "name": "Spær indhaling med Lure 3",
+          "description": "Du kan kaste med en Lure 3-stang, men ikke hale ind med den. Gælder også, når du fisker selv."
+        },
+        "missChancePercent": {
+          "name": "Chance for at miste en fisk",
+          "description": "Procent af bid, hvor fisken bevidst slipper væk uden at blive hevet ind."
+        },
+        "header": {
+          "rods": {
+            "name": "Stænger"
+          },
+          "realism": {
+            "name": "Realisme"
+          },
+          "drop": {
+            "name": "Auto-drop"
+          }
+        },
+        "timings": {
+          "name": "Tider",
+          "description": "Hvor længe AutoFish venter ved hvert trin. Hver gang vælges en tilfældig tid mellem mindst og højst.",
+          "header": {
+            "reaction": {
+              "name": "Reaktionstid ved bid"
+            },
+            "switching": {
+              "name": "Pause før stangskift"
+            },
+            "recast": {
+              "name": "Pause før nyt kast"
+            },
+            "session": {
+              "name": "Session"
+            }
+          },
+          "reactionMinMs": {
+            "name": "Mindst",
+            "description": "Pause fra fisken bider, til der hales ind (ms). Den korteste tid. Kan ikke sættes over Højst."
+          },
+          "reactionMaxMs": {
+            "name": "Højst",
+            "description": "Pause fra fisken bider, til der hales ind (ms). Den længste tid. Samme værdi som Mindst giver altid præcis den tid. Kan ikke sættes under Mindst."
+          },
+          "switchMinMs": {
+            "name": "Mindst",
+            "description": "Ventetid før der skiftes mellem Lure-stang og normal stang (ms). Kræver \"Brug to stænger\". Den korteste tid. Kan ikke sættes over Højst."
+          },
+          "switchMaxMs": {
+            "name": "Højst",
+            "description": "Ventetid før der skiftes mellem Lure-stang og normal stang (ms). Kræver \"Brug to stænger\". Den længste tid. Samme værdi som Mindst giver altid præcis den tid. Kan ikke sættes under Mindst."
+          },
+          "recastMinMs": {
+            "name": "Mindst",
+            "description": "Pause efter indhaling, før der kastes igen (ms). Den korteste tid. Kan ikke sættes over Højst."
+          },
+          "recastMaxMs": {
+            "name": "Højst",
+            "description": "Pause efter indhaling, før der kastes igen (ms). Den længste tid. Samme værdi som Mindst giver altid præcis den tid. Kan ikke sættes under Mindst."
+          },
+          "sessionTimeoutMinutes": {
+            "name": "Pause før session stopper (min)",
+            "description": "Hvor mange minutter uden fiskeri der skal gå, før den aktuelle session slutter. Tællerne i HUD og statistik starter forfra, når en ny session begynder."
+          }
+        },
+        "drop": {
+          "name": "Auto-drop",
+          "description": "Smider automatisk de fangster, du har slået til, så snart du har fanget dem.",
+          "enabled": {
+            "name": "Auto-drop",
+            "description": "Smider de fangster, du har slået til nedenfor, automatisk. Fisk og genstande med eget navn eller enchants bliver aldrig smidt."
+          },
+          "header": {
+            "fish": {
+              "name": "Fisk"
+            },
+            "special": {
+              "name": "Særlige fangster"
+            },
+            "delay": {
+              "name": "Pause før drop"
+            }
+          },
+          "cod": {
+            "name": "Cod",
+            "description": "Smid Cod automatisk, når du fanger den."
+          },
+          "salmon": {
+            "name": "Salmon",
+            "description": "Smid Salmon automatisk, når du fanger den."
+          },
+          "pufferfish": {
+            "name": "Pufferfish",
+            "description": "Smid Pufferfish automatisk, når du fanger den."
+          },
+          "tropicalFish": {
+            "name": "Tropical Fish",
+            "description": "Smid Tropical Fish automatisk, når du fanger den."
+          },
+          "bread": {
+            "name": "Bread",
+            "description": "Smid Bread automatisk, når du fanger den."
+          },
+          "wheat": {
+            "name": "Wheat",
+            "description": "Smid Wheat automatisk, når du fanger den."
+          },
+          "wheatSeeds": {
+            "name": "Wheat Seeds",
+            "description": "Smid Wheat Seeds automatisk, når du fanger den."
+          },
+          "hayBlock": {
+            "name": "Hay Block",
+            "description": "Smid Hay Block automatisk, når du fanger den."
+          },
+          "bone": {
+            "name": "Bone",
+            "description": "Smid Bone automatisk, når du fanger den."
+          },
+          "string": {
+            "name": "String",
+            "description": "Smid String automatisk, når du fanger den."
+          },
+          "coal": {
+            "name": "Coal",
+            "description": "Smid Coal automatisk, når du fanger den."
+          },
+          "lapisLazuli": {
+            "name": "Lapis Lazuli",
+            "description": "Smid Lapis Lazuli automatisk, når du fanger den."
+          },
+          "ironIngot": {
+            "name": "Iron Ingot",
+            "description": "Smid Iron Ingot automatisk, når du fanger den."
+          },
+          "diamond": {
+            "name": "Diamond",
+            "description": "Smid Diamond automatisk, når du fanger den."
+          },
+          "woodenSword": {
+            "name": "Wooden Sword",
+            "description": "Smid Wooden Sword automatisk, når du fanger den."
+          },
+          "woodenPickaxe": {
+            "name": "Wooden Pickaxe",
+            "description": "Smid Wooden Pickaxe automatisk, når du fanger den."
+          },
+          "ironAxe": {
+            "name": "Iron Axe",
+            "description": "Smid Iron Axe automatisk, når du fanger den."
+          },
+          "ironPickaxe": {
+            "name": "Iron Pickaxe",
+            "description": "Smid Iron Pickaxe automatisk, når du fanger den."
+          },
+          "leatherHelmet": {
+            "name": "Leather Helmet",
+            "description": "Smid Leather Helmet automatisk, når du fanger den."
+          },
+          "leatherChestplate": {
+            "name": "Leather Chestplate",
+            "description": "Smid Leather Chestplate automatisk, når du fanger den."
+          },
+          "leatherLeggings": {
+            "name": "Leather Leggings",
+            "description": "Smid Leather Leggings automatisk, når du fanger den."
+          },
+          "leatherBoots": {
+            "name": "Leather Boots",
+            "description": "Smid Leather Boots automatisk, når du fanger den."
+          },
+          "ironHelmet": {
+            "name": "Iron Helmet",
+            "description": "Smid Iron Helmet automatisk, når du fanger den."
+          },
+          "ironChestplate": {
+            "name": "Iron Chestplate",
+            "description": "Smid Iron Chestplate automatisk, når du fanger den."
+          },
+          "ironLeggings": {
+            "name": "Iron Leggings",
+            "description": "Smid Iron Leggings automatisk, når du fanger den."
+          },
+          "ironBoots": {
+            "name": "Iron Boots",
+            "description": "Smid Iron Boots automatisk, når du fanger den."
+          },
+          "fishingRod": {
+            "name": "Fishing Rod",
+            "description": "Smid Fishing Rod automatisk, når du fanger den."
+          },
+          "musicDiscWait": {
+            "name": "Diamond Polet",
+            "description": "Smid Diamond Polet automatisk, når du fanger den."
+          },
+          "skullPotterySherd": {
+            "name": "Skull Pottery Sherd",
+            "description": "Smid Skull Pottery Sherd automatisk, når du fanger den."
+          },
+          "prizePotterySherd": {
+            "name": "Prize Pottery Sherd",
+            "description": "Smid Prize Pottery Sherd automatisk, når du fanger den."
+          },
+          "flowPotterySherd": {
+            "name": "Flow Pottery Sherd",
+            "description": "Smid Flow Pottery Sherd automatisk, når du fanger den."
+          },
+          "minerPotterySherd": {
+            "name": "Miner Pottery Sherd",
+            "description": "Smid Miner Pottery Sherd automatisk, når du fanger den."
+          },
+          "playerHead": {
+            "name": "Player Head",
+            "description": "Smid Player Head automatisk, når du fanger den."
+          },
+          "delayMinMs": {
+            "name": "Pause før drop, mindst (ms)",
+            "description": "Hvor kort tid der mindst går fra fangsten, til den smides."
+          },
+          "delayMaxMs": {
+            "name": "Pause før drop, højst (ms)",
+            "description": "Hvor lang tid der højst går fra fangsten, til den smides. Tiden vælges tilfældigt mellem mindst og højst."
+          }
+        }
+      },
+      "messages": {
+        "name": "Beskeder",
+        "description": "Vælg hvilke notifikationer du vil have fra MeCraft+.",
+        "enabled": {
+          "name": "Beskeder aktiveret",
+          "description": "Slår alle notifikationer til eller fra. Resten her låses, når den er fra."
+        },
+        "autoFishToggled": {
+          "name": "AutoFish tændt/slukket",
+          "description": "Besked når du tænder eller slukker AutoFish med din tast."
+        },
+        "rodBreak": {
+          "name": "Stang gik i stykker",
+          "description": "Besked hver gang en fiskestang i hotbaren går i stykker."
+        },
+        "noNormalRod": {
+          "name": "Ingen normale stænger",
+          "description": "Besked når AutoFish stopper, fordi der ikke er flere normale fiskestænger i hotbaren."
+        },
+        "inventoryFull": {
+          "name": "Fuldt inventory",
+          "description": "Besked når der ikke er flere ledige pladser i dit inventory."
+        },
+        "almostFullSlots": {
+          "name": "Advar ved ledige pladser",
+          "description": "Besked når der er så mange ledige pladser tilbage i dit inventory. 0 slår advarslen fra."
+        },
+        "header": {
+          "autofish": {
+            "name": "AutoFish"
+          },
+          "items": {
+            "name": "Stænger og inventory"
+          },
+          "vanish": {
+            "name": "Vanish Checker"
+          }
+        },
+        "lureBlocked": {
+          "name": "Spærret indhaling (Lure 3)",
+          "description": "Viser en besked, når du forsøger at hale ind med en Lure 3-stang, og det er spærret."
+        },
+        "rodDropConfirm": {
+          "name": "Bekræft at smide fiskestang",
+          "description": "Viser \"Gør det igen for at smide fiskestangen\", når du smider en stang under en session. Beskyttelsen virker også, hvis beskeden er slået fra."
+        },
+        "vanishResult": {
+          "name": "Vanish Checker",
+          "description": "Viser en notifikation med resultatet af Vanish Checker. Navnene står altid i chatten."
+        }
+      },
+      "colors": {
+        "name": "Farver",
+        "description": "Farvekod andres udstyr, så du kan se enchants på afstand: armor efter Protection og sword efter Sharpness. Hvid betyder ingen farve.",
+        "armor": {
+          "name": "Armor (Protection)",
+          "description": "Farver armor efter Protection-niveau.",
+          "enabled": {
+            "name": "Armor aktiveret",
+            "description": "Slår farvning af armor til eller fra. Resten låses, når den er fra."
+          },
+          "target": {
+            "name": "Hvem skal farves?",
+            "description": "Andre = kun andre spillere. Alle = også dig selv samt mobs og armor stands. Dit eget sword i first person farves kun med Alle.",
+            "entries": {
+              "others": "Andre",
+              "all": "Alle"
+            }
+          },
+          "header": {
+            "display": {
+              "name": "Hvor vises farven"
+            },
+            "materials": {
+              "name": "Farver pr. materiale"
+            }
+          },
+          "inventory": {
+            "name": "Farv hele item i inventory",
+            "description": "Farver hele armor i inventory i stedet for kun en kant. Skjuler materialets udseende."
+          },
+          "frames": {
+            "name": "Farv i item frames",
+            "description": "Farver armor, der hænger i item frames."
+          },
+          "dropped": {
+            "name": "Farv droppede items",
+            "description": "Farver armor, der ligger droppet på jorden."
+          },
+          "border": {
+            "name": "Kant om felt i inventory",
+            "description": "Tegner en farvet kant om armor i inventory og hotbar, uden at ændre selve item-billedet."
+          },
+          "leather": {
+            "name": "Leather armor",
+            "description": "Farver for Leather armor efter Protection-niveau.",
+            "enabled": {
+              "name": "Leather armor aktiveret",
+              "description": "Slå fra for at lade Leather armor beholde sit normale udseende."
+            },
+            "level0": {
+              "name": "Prot 0"
+            },
+            "level1": {
+              "name": "Prot 1"
+            },
+            "level2": {
+              "name": "Prot 2"
+            },
+            "level3": {
+              "name": "Prot 3"
+            },
+            "level4": {
+              "name": "Prot 4+"
+            }
+          },
+          "iron": {
+            "name": "Iron armor",
+            "description": "Farver for Iron armor efter Protection-niveau.",
+            "enabled": {
+              "name": "Iron armor aktiveret",
+              "description": "Slå fra for at lade Iron armor beholde sit normale udseende."
+            },
+            "level0": {
+              "name": "Prot 0"
+            },
+            "level1": {
+              "name": "Prot 1"
+            },
+            "level2": {
+              "name": "Prot 2"
+            },
+            "level3": {
+              "name": "Prot 3"
+            },
+            "level4": {
+              "name": "Prot 4+"
+            }
+          },
+          "diamond": {
+            "name": "Diamond armor",
+            "description": "Farver for Diamond armor efter Protection-niveau.",
+            "enabled": {
+              "name": "Diamond armor aktiveret",
+              "description": "Slå fra for at lade Diamond armor beholde sit normale udseende."
+            },
+            "level0": {
+              "name": "Prot 0"
+            },
+            "level1": {
+              "name": "Prot 1"
+            },
+            "level2": {
+              "name": "Prot 2"
+            },
+            "level3": {
+              "name": "Prot 3"
+            },
+            "level4": {
+              "name": "Prot 4+"
+            }
+          }
+        },
+        "sword": {
+          "name": "Sword (Sharpness)",
+          "description": "Farver sword efter Sharpness-niveau.",
+          "enabled": {
+            "name": "Sword aktiveret",
+            "description": "Slår farvning af sword til eller fra. Resten låses, når den er fra."
+          },
+          "target": {
+            "name": "Hvem skal farves?",
+            "description": "Andre = kun andre spillere. Alle = også dig selv samt mobs og armor stands. Dit eget sword i first person farves kun med Alle.",
+            "entries": {
+              "others": "Andre",
+              "all": "Alle"
+            }
+          },
+          "header": {
+            "display": {
+              "name": "Hvor vises farven"
+            },
+            "materials": {
+              "name": "Farver pr. materiale"
+            }
+          },
+          "inventory": {
+            "name": "Farv hele item i inventory",
+            "description": "Farver hele sword i inventory i stedet for kun en kant. Skjuler materialets udseende."
+          },
+          "frames": {
+            "name": "Farv i item frames",
+            "description": "Farver sword, der hænger i item frames."
+          },
+          "dropped": {
+            "name": "Farv droppede items",
+            "description": "Farver sword, der ligger droppet på jorden."
+          },
+          "border": {
+            "name": "Kant om felt i inventory",
+            "description": "Tegner en farvet kant om sword i inventory og hotbar, uden at ændre selve item-billedet."
+          },
+          "ironSword": {
+            "name": "Iron sword",
+            "description": "Farver for Iron sword efter Sharpness-niveau.",
+            "enabled": {
+              "name": "Iron sword aktiveret",
+              "description": "Slå fra for at lade Iron sword beholde sit normale udseende."
+            },
+            "level0": {
+              "name": "Sharp 0"
+            },
+            "level1": {
+              "name": "Sharp 1"
+            },
+            "level2": {
+              "name": "Sharp 2"
+            },
+            "level3": {
+              "name": "Sharp 3"
+            },
+            "level4": {
+              "name": "Sharp 4"
+            },
+            "level5": {
+              "name": "Sharp 5+"
+            }
+          },
+          "diamondSword": {
+            "name": "Diamond sword",
+            "description": "Farver for Diamond sword efter Sharpness-niveau.",
+            "enabled": {
+              "name": "Diamond sword aktiveret",
+              "description": "Slå fra for at lade Diamond sword beholde sit normale udseende."
+            },
+            "level0": {
+              "name": "Sharp 0"
+            },
+            "level1": {
+              "name": "Sharp 1"
+            },
+            "level2": {
+              "name": "Sharp 2"
+            },
+            "level3": {
+              "name": "Sharp 3"
+            },
+            "level4": {
+              "name": "Sharp 4"
+            },
+            "level5": {
+              "name": "Sharp 5+"
+            }
+          }
+        }
+      },
+      "widgets": {
+        "name": "Widgets",
+        "description": "Vis eller skjul widgetsene i spillet. Hver kontakt kan få sin egen tast.",
+        "showStats": {
+          "name": "Statistik-widget",
+          "description": "Viser eller skjuler statistik-widgeten (session, fangster, pr. time). Giv kontakten en tast for at skifte i spillet."
+        },
+        "showDebug": {
+          "name": "Debug-widget",
+          "description": "Viser eller skjuler debug-widgeten med tiderne. Giv kontakten en tast for at skifte i spillet."
+        }
+      },
+      "vanish": {
+        "name": "Vanish Checker",
+        "description": "Finder spillere, der er i forslagene til /k, men ikke står i TAB-listen: de kan være vanished.",
+        "key": {
+          "name": "Tast",
+          "description": "Tryk på tasten i spillet for at tjekke. Virker ikke, mens chat eller menuer er åbne."
+        },
+        "check": {
+          "name": "Tjek nu",
+          "description": "Spørger serveren om forslagene og sammenligner med TAB-listen. Resultatet kommer i chatten."
+        }
+      },
+      "description": "Samlet addon til MeCraft.dk. Slå hele addonet til/fra her, og find funktionerne i menuerne under.",
+      "stats": {
+        "name": "Statistik",
+        "description": "Viser alt, du har fanget: pr. genstand, i den aktuelle session og i alt. Fangster registreres altid.",
+        "text": "Åbn"
+      }
+    },
+    "hudWidget": {
+      "autofish_stats": {
+        "name": "AutoFish tæller",
+        "description": "Viser fangster, fangster pr. time, særlige fangster, missede fisk."
+      },
+      "autofish_debug": {
+        "name": "AutoFish debug",
+        "description": "Viser den senest målte tid for hvert trin i AutoFish."
+      }
+    }
+  }
+}

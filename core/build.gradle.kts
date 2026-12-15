@@ -1,18 +1,26 @@
-version = "0.1.0"
-
-plugins {
-    id("java-library")
-}
+import java.text.SimpleDateFormat
+import java.util.Date
+import net.labymod.labygradle.common.extension.LabyModAnnotationProcessorExtension.ReferenceType
 
 dependencies {
+    labyProcessor()
     api(project(":api"))
 }
 
-labyModProcessor {
-    referenceType = net.labymod.gradle.core.processor.ReferenceType.DEFAULT
+labyModAnnotationProcessor {
+    referenceType = ReferenceType.DEFAULT
 }
 
-java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+// Stempel (tidspunkt) i jar'en, så opdatereren kan se, om en release er nyere end den installerede.
+val buildInfoDir = layout.buildDirectory.dir("generated/buildinfo")
+val buildStamp = SimpleDateFormat("yyyyMMddHHmmss").format(Date())
+val generateBuildInfo = tasks.register("generateBuildInfo") {
+    outputs.dir(buildInfoDir)
+    doLast {
+        val file = buildInfoDir.get().asFile.resolve("assets/mecraftplus/build.txt")
+        file.parentFile.mkdirs()
+        file.writeText(buildStamp)
+    }
 }
+sourceSets.named("main") { resources.srcDir(buildInfoDir) }
+tasks.named("processResources") { dependsOn(generateBuildInfo) }

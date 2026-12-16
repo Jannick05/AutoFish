@@ -48,6 +48,12 @@ public final class CatchStats {
   public static final class Totals {
     public Map<String, Entry> normal = new TreeMap<>();
     public Map<String, Entry> special = new TreeMap<>();
+    /** Fangster pr. dag ("2026-12-15" -> antal). Bruges kun i all time. */
+    public Map<String, Integer> daily = new TreeMap<>();
+    /** Flest fangster i én session. */
+    public int bestSession;
+    /** Flest fangster i timen (målt efter mindst 5 minutter). */
+    public double bestPerHour;
 
     public Map<String, Entry> of(Kind kind) {
       return kind == Kind.NORMAL ? this.normal : this.special;
@@ -74,6 +80,9 @@ public final class CatchStats {
           copy.of(kind).put(entry.getKey(), entry.getValue().copy());
         }
       }
+      copy.daily = new TreeMap<>(this.daily);
+      copy.bestSession = this.bestSession;
+      copy.bestPerHour = this.bestPerHour;
       return copy;
     }
 
@@ -109,6 +118,7 @@ public final class CatchStats {
       if (loaded != null) {
         if (loaded.normal == null) loaded.normal = new TreeMap<>();
         if (loaded.special == null) loaded.special = new TreeMap<>();
+        if (loaded.daily == null) loaded.daily = new TreeMap<>();
         allTime = loaded;
       }
     } catch (IOException | RuntimeException e) {
@@ -125,6 +135,14 @@ public final class CatchStats {
   public static synchronized void record(Kind kind, String name, int items, int xp) {
     session.add(kind, name, items, xp);
     allTime.add(kind, name, items, xp);
+    allTime.daily.merge(java.time.LocalDate.now().toString(), 1, Integer::sum);
+    int sessionCatches = session.times(Kind.NORMAL) + session.times(Kind.SPECIAL);
+    if (sessionCatches > allTime.bestSession) allTime.bestSession = sessionCatches;
+    long millis = dk.nydt.mecraftplus.core.autofish.AutoFishStats.sessionMillis();
+    if (millis >= 300_000L) {
+      double perHour = sessionCatches * 3_600_000.0 / millis;
+      if (perHour > allTime.bestPerHour) allTime.bestPerHour = perHour;
+    }
     scheduleSave();
   }
 

@@ -28,6 +28,11 @@ public final class Icons {
     return at(3, 0);
   }
 
+  /** Ikon fra arket efter position (til widgets). */
+  public static Icon glyph(int x, int y) {
+    return at(x, y);
+  }
+
   private static Icon at(int x, int y) {
     return Icon.sprite(ResourceLocation.create("mecraftplus", "textures/settings.png"),
         x * 16, y * 16, 16, 16, 128, 128);

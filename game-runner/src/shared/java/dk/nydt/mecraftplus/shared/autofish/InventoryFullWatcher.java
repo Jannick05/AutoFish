@@ -26,6 +26,7 @@ public final class InventoryFullWatcher {
     Player player = minecraft.player;
     if (player == null) {
       lastPlayer = null;
+      dk.nydt.mecraftplus.core.effects.Effects.setInventoryFull(false);
       return;
     }
     int free = 0;
@@ -35,6 +36,7 @@ public final class InventoryFullWatcher {
     if (player == lastPlayer && free < lastFree) {
       notify(free);
     }
+    dk.nydt.mecraftplus.core.effects.Effects.setInventoryFull(free == 0);
     lastFree = free;
     lastPlayer = player;
   }

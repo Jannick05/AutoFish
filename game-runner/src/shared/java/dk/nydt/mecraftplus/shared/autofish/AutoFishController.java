@@ -96,6 +96,7 @@ public final class AutoFishController {
       specialName = item.group(2).trim();
       CatchStats.record(CatchStats.Kind.SPECIAL, specialName, count, 0);
       AutoDrop.onCatch(specialName, count);
+      dk.nydt.mecraftplus.core.effects.Effects.onSpecial(specialName, count);
       return;
     }
     Matcher xp = SPECIAL_XP.matcher(line);
@@ -114,6 +115,7 @@ public final class AutoFishController {
 
   /** Kaldes, når en fisk har bidt. */
   public static void onBite(Minecraft minecraft) {
+    dk.nydt.mecraftplus.core.effects.Effects.onBite();
     if (!isEnabled()) {
       return;
     }

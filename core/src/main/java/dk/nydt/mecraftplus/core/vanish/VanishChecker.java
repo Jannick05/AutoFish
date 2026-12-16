@@ -84,6 +84,7 @@ public final class VanishChecker {
         first = false;
       }
       send(line);
+      dk.nydt.mecraftplus.core.effects.Effects.showVanish(new ArrayList<>(hidden));
       if (notifyResult()) Notifier.show(icon(), hidden.size() + " mulig(e) vanished", 8000L);
     }
   }

@@ -45,6 +45,13 @@ public final class AutoFishStats {
     lastFishingAt = now;
   }
 
+  /** Hvor meget af tiden uden fiskeri der er tilbage før sessionen slutter: 1 = fuld, 0 = slut. */
+  public static float timeLeftFraction() {
+    if (sessionStartAt == 0L) return 0f;
+    float left = 1f - (System.currentTimeMillis() - lastFishingAt) / (float) sessionTimeoutMs();
+    return Math.max(0f, Math.min(1f, left));
+  }
+
   public static boolean sessionActive() {
     return sessionStartAt != 0L && System.currentTimeMillis() - lastFishingAt < sessionTimeoutMs();
   }

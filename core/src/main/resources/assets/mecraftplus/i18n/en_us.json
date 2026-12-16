@@ -6,6 +6,16 @@
         "name": "MeCraft+ aktiveret",
         "description": "Hovedkontakt. Slås den fra, er alle funktioner i addonet slået fra."
       },
+      "profile": {
+        "name": "Profil",
+        "description": "Slår grupper af funktioner til og fra med ét valg. Egen opsætning ændrer ikke noget. Valget slår AutoFish, widgets og farver til eller fra, så dine egne tilvalg bliver overskrevet.",
+        "entries": {
+          "custom": "Egen opsætning",
+          "all": "Alt",
+          "fishing": "Kun fiskeri",
+          "colors": "Kun farver"
+        }
+      },
       "autoUpdate": {
         "name": "Opdater automatisk",
         "description": "Tjekker GitHub for en nyere version, når spillet starter, og henter den. Den bliver aktiv, næste gang du har genstartet spillet."
@@ -247,6 +257,10 @@
           "delayMaxMs": {
             "name": "Pause før drop, højst (ms)",
             "description": "Hvor lang tid der højst går fra fangsten, til den smides. Tiden vælges tilfældigt mellem mindst og højst."
+          },
+          "markSlots": {
+            "name": "Markér i inventory",
+            "description": "Farver de felter røde i inventory, hvis genstand bliver smidt automatisk."
           }
         }
       },
@@ -286,6 +300,9 @@
           },
           "vanish": {
             "name": "Vanish Checker"
+          },
+          "chat": {
+            "name": "Chat"
           }
         },
         "lureBlocked": {
@@ -299,6 +316,14 @@
         "vanishResult": {
           "name": "Vanish Checker",
           "description": "Viser en notifikation med resultatet af Vanish Checker. Navnene står altid i chatten."
+        },
+        "colorCatches": {
+          "name": "Farv fangstbeskeder",
+          "description": "Farver MeCrafts fangstbeskeder i chatten, med ikoner og farver efter sjældenhed."
+        },
+        "hideCatches": {
+          "name": "Skjul fangstbeskeder",
+          "description": "Skjuler fangstbeskederne i chatten, fx hvis du bruger widgetten. Tællingen virker stadig."
         }
       },
       "colors": {
@@ -516,6 +541,27 @@
         "showDebug": {
           "name": "Debug-widget",
           "description": "Viser eller skjuler debug-widgeten med tiderne. Giv kontakten en tast for at skifte i spillet."
+        },
+        "header": {
+          "effects": {
+            "name": "Effekter"
+          }
+        },
+        "biteFlash": {
+          "name": "Glimt ved bid",
+          "description": "Et gult glimt rundt om sigtekornet, når der er bid."
+        },
+        "fullBorder": {
+          "name": "Rød ramme ved fuldt inventory",
+          "description": "En rød, pulserende ramme om skærmen, når inventory er fuldt, mens du fisker."
+        },
+        "specialPopup": {
+          "name": "Pop-up ved særlig fangst",
+          "description": "En pop-up med genstandens ikon, når du fanger en særlig fangst."
+        },
+        "specialSound": {
+          "name": "Lyd ved særlig fangst",
+          "description": "Afspiller en lyd, når du fanger en særlig fangst."
         }
       },
       "vanish": {
@@ -528,6 +574,10 @@
         "check": {
           "name": "Tjek nu",
           "description": "Spørger serveren om forslagene og sammenligner med TAB-listen. Resultatet kommer i chatten."
+        },
+        "showList": {
+          "name": "Liste på skærmen",
+          "description": "Viser de mulige vanished som en liste i hjørnet af skærmen i nogle sekunder."
         }
       },
       "description": "Samlet addon til MeCraft.dk. Slå hele addonet til/fra her, og find funktionerne i menuerne under.",
@@ -540,7 +590,19 @@
     "hudWidget": {
       "autofish_stats": {
         "name": "AutoFish tæller",
-        "description": "Viser fangster, fangster pr. time, særlige fangster, missede fisk."
+        "description": "Viser session, fangster, fangster pr. time, særlige, missede og stænger med ikoner.",
+        "compact": {
+          "name": "Kompakt",
+          "description": "Kun ikoner og tal på én linje."
+        },
+        "icons": {
+          "name": "Ikoner",
+          "description": "Viser et lille ikon foran hver linje."
+        },
+        "timeBar": {
+          "name": "Tidsbjælke",
+          "description": "En bjælke nederst viser, hvor meget af tiden uden fiskeri der er tilbage, før sessionen slutter."
+        }
       },
       "autofish_debug": {
         "name": "AutoFish debug",

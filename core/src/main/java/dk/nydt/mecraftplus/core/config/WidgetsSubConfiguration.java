@@ -4,6 +4,7 @@ import net.labymod.api.client.gui.screen.widget.widgets.input.SwitchWidget.Switc
 import net.labymod.api.configuration.loader.Config;
 import net.labymod.api.configuration.loader.annotation.SpriteSlot;
 import net.labymod.api.configuration.loader.property.ConfigProperty;
+import net.labymod.api.configuration.settings.annotation.SettingSection;
 
 /** Kategori: Widgets. Hver kontakt har selv en tast, så du kan vise/skjule widgeten i spillet. */
 public class WidgetsSubConfiguration extends Config {
@@ -15,6 +16,40 @@ public class WidgetsSubConfiguration extends Config {
   @SwitchSetting(hotkey = true)
   @SpriteSlot(x = 4, y = 5, size = 16)
   private final ConfigProperty<Boolean> showDebug = new ConfigProperty<>(true);
+
+  // --- Effekter ---
+  @SettingSection("effects")
+  @SwitchSetting
+  @SpriteSlot(x = 7, y = 3, size = 16)
+  private final ConfigProperty<Boolean> biteFlash = new ConfigProperty<>(true);
+
+  @SwitchSetting
+  @SpriteSlot(x = 5, y = 3, size = 16)
+  private final ConfigProperty<Boolean> fullBorder = new ConfigProperty<>(true);
+
+  @SwitchSetting
+  @SpriteSlot(x = 6, y = 5, size = 16)
+  private final ConfigProperty<Boolean> specialPopup = new ConfigProperty<>(true);
+
+  @SwitchSetting
+  @SpriteSlot(x = 5, y = 0, size = 16)
+  private final ConfigProperty<Boolean> specialSound = new ConfigProperty<>(true);
+
+  public ConfigProperty<Boolean> biteFlash() {
+    return this.biteFlash;
+  }
+
+  public ConfigProperty<Boolean> fullBorder() {
+    return this.fullBorder;
+  }
+
+  public ConfigProperty<Boolean> specialPopup() {
+    return this.specialPopup;
+  }
+
+  public ConfigProperty<Boolean> specialSound() {
+    return this.specialSound;
+  }
 
   public ConfigProperty<Boolean> showStats() {
     return this.showStats;

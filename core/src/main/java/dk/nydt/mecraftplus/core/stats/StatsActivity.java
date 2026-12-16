@@ -58,6 +58,10 @@ public class StatsActivity extends SimpleActivity {
     list.addChild(row("stats-row", "experience_bottle", "XP", String.valueOf(session.xp()), String.valueOf(allTime.xp()),
         NamedTextColor.WHITE, NamedTextColor.GREEN));
 
+    addRecords(list, allTime);
+    addDays(list, allTime);
+    addSplit(list, allTime);
+
     addKind(list, "Fisk", Kind.NORMAL, session, allTime);
     addKind(list, "Særlige fangster", Kind.SPECIAL, session, allTime);
 
@@ -81,6 +85,53 @@ public class StatsActivity extends SimpleActivity {
       "Iron Pickaxe", "Leather Helmet", "Leather Chestplate", "Leather Leggings", "Leather Boots", "Iron Helmet",
       "Iron Chestplate", "Iron Leggings", "Iron Boots", "Fishing Rod", "Music Disc Wait", "Skull Pottery Sherd",
       "Prize Pottery Sherd", "Flow Pottery Sherd", "Miner Pottery Sherd", "Player Head");
+
+  /** Rekorder: bedste session og flest fangster i timen. */
+  private static void addRecords(VerticalListWidget<Widget> list, Totals allTime) {
+    list.addChild(section("Rekorder"));
+    list.addChild(row("stats-row", "gold_ingot", "Bedste session", "", allTime.bestSession == 0 ? "-" : allTime.bestSession + " fangster",
+        NamedTextColor.WHITE, NamedTextColor.GOLD));
+    list.addChild(row("stats-row", "clock", "Flest i timen", "",
+        allTime.bestPerHour <= 0 ? "-" : Math.round(allTime.bestPerHour) + " pr. time", NamedTextColor.WHITE, NamedTextColor.GOLD));
+  }
+
+  /** Søjler for de seneste 7 dage (tekstsøjler, så de virker overalt). */
+  private static void addDays(VerticalListWidget<Widget> list, Totals allTime) {
+    list.addChild(section("Seneste 7 dage"));
+    java.time.LocalDate today = java.time.LocalDate.now();
+    int max = 1;
+    int[] counts = new int[7];
+    for (int i = 0; i < 7; i++) {
+      counts[i] = allTime.daily.getOrDefault(today.minusDays(6 - i).toString(), 0);
+      max = Math.max(max, counts[i]);
+    }
+    for (int i = 0; i < 7; i++) {
+      java.time.LocalDate day = today.minusDays(6 - i);
+      String label = (i == 6 ? "I dag" : day.getDayOfMonth() + "/" + day.getMonthValue());
+      list.addChild(row("stats-row", null, label, bar(counts[i], max, 12), String.valueOf(counts[i]),
+          i == 6 ? NamedTextColor.WHITE : NamedTextColor.GRAY, NamedTextColor.GREEN, NamedTextColor.AQUA));
+    }
+  }
+
+  /** Fordeling mellem fisk og særlige fangster. */
+  private static void addSplit(VerticalListWidget<Widget> list, Totals allTime) {
+    int fish = allTime.times(Kind.NORMAL), special = allTime.times(Kind.SPECIAL), sum = fish + special;
+    list.addChild(section("Fordeling"));
+    if (sum == 0) {
+      list.addChild(row("stats-row", null, "Ingen data", "", "", NamedTextColor.GRAY, NamedTextColor.GRAY));
+      return;
+    }
+    list.addChild(row("stats-row", null, "Fisk", bar(fish, sum, 12), Math.round(fish * 100f / sum) + " %",
+        NamedTextColor.WHITE, NamedTextColor.GREEN, NamedTextColor.AQUA));
+    list.addChild(row("stats-row", null, "Særlige", bar(special, sum, 12), Math.round(special * 100f / sum) + " %",
+        NamedTextColor.WHITE, NamedTextColor.GOLD, NamedTextColor.GOLD));
+  }
+
+  /** En søjle af blokke: "█████". Mindst én blok, hvis der er noget. */
+  private static String bar(int value, int max, int width) {
+    int blocks = value <= 0 ? 0 : Math.max(1, Math.round(value * (float) width / max));
+    return "\u2588".repeat(blocks);
+  }
 
   private static int total(Totals totals) {
     return totals.times(Kind.NORMAL) + totals.times(Kind.SPECIAL);
@@ -110,7 +161,7 @@ public class StatsActivity extends SimpleActivity {
     list.addChild(section(heading + " (" + found + "/" + names.size() + " fanget)"));
     for (String name : sorted) {
       list.addChild(row("stats-row", itemId(name), displayName(name), format(sessionEntries.get(name)), format(allEntries.get(name)),
-          NamedTextColor.WHITE, NamedTextColor.GREEN));
+          Rarity.of(kind, name), NamedTextColor.GREEN));
     }
   }
 
@@ -158,13 +209,18 @@ public class StatsActivity extends SimpleActivity {
 
   private static Widget row(String id, String itemId, String name, String session, String allTime, TextColor nameColor,
       TextColor numberColor) {
+    return row(id, itemId, name, session, allTime, nameColor, numberColor, numberColor);
+  }
+
+  private static Widget row(String id, String itemId, String name, String session, String allTime, TextColor nameColor,
+      TextColor sessionColor, TextColor numberColor) {
     HorizontalListWidget row = new HorizontalListWidget();
     row.addId(id);
     row.addEntry(icon(itemId));
     ComponentWidget nameWidget = ComponentWidget.text(name, nameColor);
     nameWidget.addId("col-name");
     row.addEntry(nameWidget);
-    ComponentWidget sessionWidget = ComponentWidget.text(session, numberColor);
+    ComponentWidget sessionWidget = ComponentWidget.text(session, sessionColor);
     sessionWidget.addId("col-number");
     row.addEntry(sessionWidget);
     ComponentWidget allTimeWidget = ComponentWidget.text(allTime, numberColor);

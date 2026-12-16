@@ -74,6 +74,26 @@ public class MessagesSubConfiguration extends Config {
     return this.enabled.get() && this.vanishResult.get();
   }
 
+  // --- Chat ---
+  @SettingSection("chat")
+  @SettingRequires("enabled")
+  @SwitchSetting
+  @SpriteSlot(x = 2, y = 0, size = 16)
+  private final ConfigProperty<Boolean> colorCatches = new ConfigProperty<>(true);
+
+  @SettingRequires("enabled")
+  @SwitchSetting
+  @SpriteSlot(x = 7, y = 5, size = 16)
+  private final ConfigProperty<Boolean> hideCatches = new ConfigProperty<>(false);
+
+  public boolean colorCatches() {
+    return this.enabled.get() && this.colorCatches.get();
+  }
+
+  public boolean hideCatches() {
+    return this.enabled.get() && this.hideCatches.get();
+  }
+
   public int almostFullSlots() {
     return this.enabled.get() ? this.almostFullSlots.get() : 0;
   }

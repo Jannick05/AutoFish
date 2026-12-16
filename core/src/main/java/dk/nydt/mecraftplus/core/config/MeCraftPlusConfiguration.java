@@ -8,6 +8,7 @@ import net.labymod.api.client.gui.screen.activity.Activity;
 import net.labymod.api.client.gui.screen.widget.widgets.activity.settings.ActivitySettingWidget.ActivitySetting;
 import net.labymod.api.util.MethodOrder;
 import net.labymod.api.client.gui.screen.widget.widgets.input.SwitchWidget.SwitchSetting;
+import net.labymod.api.client.gui.screen.widget.widgets.input.dropdown.DropdownWidget.DropdownSetting;
 import net.labymod.api.configuration.loader.annotation.ConfigName;
 import net.labymod.api.configuration.loader.property.ConfigProperty;
 
@@ -19,6 +20,11 @@ public class MeCraftPlusConfiguration extends AddonConfig {
   @SwitchSetting
   @SpriteSlot(x = 0, y = 0, size = 16)
   private final ConfigProperty<Boolean> enabled = new ConfigProperty<>(true);
+
+  /** Hurtig-profil: slår grupper af funktioner til og fra med ét valg. */
+  @DropdownSetting
+  @SpriteSlot(x = 4, y = 0, size = 16)
+  private final ConfigProperty<ProfileEnum> profile = new ConfigProperty<>(ProfileEnum.CUSTOM);
 
   /** Henter nye versioner fra GitHub og lægger dem på plads, når spillet lukker. */
   @SwitchSetting
@@ -48,6 +54,22 @@ public class MeCraftPlusConfiguration extends AddonConfig {
   @Override
   public ConfigProperty<Boolean> enabled() {
     return this.enabled;
+  }
+
+  public ConfigProperty<ProfileEnum> profile() {
+    return this.profile;
+  }
+
+  /** Anvender en profil på de enkelte funktioner. CUSTOM rører ikke noget. */
+  public void applyProfile(ProfileEnum value) {
+    if (value == null || value == ProfileEnum.CUSTOM) return;
+    boolean fishing = value == ProfileEnum.ALL || value == ProfileEnum.FISHING;
+    boolean colors = value == ProfileEnum.ALL || value == ProfileEnum.COLORS;
+    this.autofish.enabled().set(fishing);
+    this.widgets.showStats().set(fishing);
+    this.widgets.showDebug().set(fishing && value == ProfileEnum.ALL);
+    this.colors.armorEnabled().set(colors);
+    this.colors.swordEnabled().set(colors);
   }
 
   public ConfigProperty<Boolean> autoUpdate() {

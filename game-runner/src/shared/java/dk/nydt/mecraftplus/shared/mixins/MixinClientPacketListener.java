@@ -39,4 +39,18 @@ public abstract class MixinClientPacketListener {
     dk.nydt.mecraftplus.shared.vanish.VanishRequester.onSuggestions(packet);
   }
 
+  /**
+   * Serveren sender en 'luk beholder'-pakke, når en fiskestang kastes. Den lukker ellers chat, inventory og pausemenuen
+   * i klienten. Mens AutoFish er i gang, ignoreres den, medmindre den gælder en rigtig åben beholder (kiste o.l.).
+   */
+  @Inject(method = "handleContainerClose", at = @At("HEAD"), cancellable = true)
+  private void autoFish$keepScreenOpen(net.minecraft.network.protocol.game.ClientboundContainerClosePacket packet, CallbackInfo ci) {
+    Minecraft minecraft = Minecraft.getInstance();
+    if (!minecraft.isSameThread() || minecraft.player == null || minecraft.screen == null) return;
+    if (!AutoFishController.isEnabled()) return;
+    boolean container = minecraft.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>
+        && packet.getContainerId() != 0;
+    if (!container) ci.cancel();
+  }
+
 }

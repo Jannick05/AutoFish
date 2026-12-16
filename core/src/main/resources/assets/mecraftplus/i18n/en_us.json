@@ -6,16 +6,6 @@
         "name": "MeCraft+ aktiveret",
         "description": "Hovedkontakt. Slås den fra, er alle funktioner i addonet slået fra."
       },
-      "profile": {
-        "name": "Profil",
-        "description": "Slår grupper af funktioner til og fra med ét valg. Egen opsætning ændrer ikke noget. Valget slår AutoFish, widgets og farver til eller fra, så dine egne tilvalg bliver overskrevet.",
-        "entries": {
-          "custom": "Egen opsætning",
-          "all": "Alt",
-          "fishing": "Kun fiskeri",
-          "colors": "Kun farver"
-        }
-      },
       "autoUpdate": {
         "name": "Opdater automatisk",
         "description": "Tjekker GitHub for en nyere version, når spillet starter, og henter den. Den bliver aktiv, næste gang du har genstartet spillet."

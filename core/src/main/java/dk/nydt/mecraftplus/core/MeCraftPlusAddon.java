@@ -16,7 +16,6 @@ public class MeCraftPlusAddon extends LabyAddon<MeCraftPlusConfiguration> {
     dk.nydt.mecraftplus.core.stats.CatchStats.load();
     this.registerSettingCategory();
     dk.nydt.mecraftplus.core.update.Updater.start();
-    this.configuration().profile().addChangeListener((property, oldValue, newValue) -> this.configuration().applyProfile(newValue));
     this.registerListener(new dk.nydt.mecraftplus.core.effects.Effects.Overlay());
     this.registerListener(new dk.nydt.mecraftplus.core.chat.CatchChatFormatter());
     this.registerListener(new dk.nydt.mecraftplus.core.autofish.ToggleNotifier(this));

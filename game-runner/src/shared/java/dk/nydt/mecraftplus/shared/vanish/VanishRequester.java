@@ -29,6 +29,7 @@ public final class VanishRequester implements VanishChecker.Backend {
 
   /** Gør Vanish Checker klar, når man kommer på en server. */
   public static void install() {
+    VanishChecker.reset();
     VanishChecker.backend = new VanishRequester();
   }
 

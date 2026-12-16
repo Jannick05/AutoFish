@@ -36,6 +36,14 @@ public final class VanishChecker {
   public static volatile Backend backend;
   private static long lastRunAt = 0L;
 
+  /** Så længe ventes højst på et svar, før et nyt automatisk tjek må sendes. */
+  private static final long PENDING_MS = 5_000L;
+  private static boolean pending = false;
+  /** Om svaret skal i chatten (kun tjek, man selv har startet). */
+  private static boolean announce = false;
+  /** Sidste resultat til widgetten; null = ikke tjekket endnu. */
+  private static volatile List<String> lastHidden = null;
+
   private VanishChecker() {}
 
   /** Starter et tjek. Kaldes af knappen, tasten og kommandoen. */
@@ -49,13 +57,43 @@ public final class VanishChecker {
       message("Du skal være på en server, før du kan tjekke.");
       return;
     }
+    announce = true;
+    send(current, now);
+  }
+
+  /** Kaldes hvert tick: tjekker i stilhed, når det valgte interval er gået (0 = slået fra). */
+  public static void autoTick() {
+    MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
+    Backend current = backend;
+    if (addon == null || current == null || !addon.configuration().enabled().get()) return;
+    int seconds = addon.configuration().vanish().interval().get();
+    if (seconds <= 0 || !Laby.labyAPI().serverController().isConnected()) return;
+    long now = System.currentTimeMillis();
+    if (now - lastRunAt < seconds * 1000L || (pending && now - lastRunAt < PENDING_MS)) return;
+    announce = false;
+    send(current, now);
+  }
+
+  private static void send(Backend current, long now) {
     lastRunAt = now;
+    pending = true;
     current.request(COMMAND + " ");
+  }
+
+  /** Glemmer resultatet, når man skifter eller forlader serveren. */
+  public static void reset() {
+    pending = false;
+    lastHidden = null;
+  }
+
+  public static List<String> lastHidden() {
+    return lastHidden;
   }
 
   /** Serveren svarede ikke inden for tiden. */
   public static void failed(String command) {
-    message("Ingen svar fra serveren.");
+    pending = false;
+    if (announce) message("Ingen svar fra serveren.");
   }
 
   /** Sammenligner TAB-listen med forslagene og skriver resultatet. */
@@ -70,6 +108,9 @@ public final class VanishChecker {
       names++;
       if (!tabLower.contains(suggestion.toLowerCase(Locale.ROOT))) hidden.add(suggestion);
     }
+    pending = false;
+    lastHidden = List.copyOf(hidden);
+    if (!announce) return;
     if (hidden.isEmpty()) {
       message("Ingen mulige vanished.");
       if (notifyResult()) Notifier.show(icon(), "Ingen mulige vanished.", 4000L);

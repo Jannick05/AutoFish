@@ -551,6 +551,10 @@
         "specialSound": {
           "name": "Lyd ved særlig fangst",
           "description": "Afspiller en lyd, når du fanger en særlig fangst."
+        },
+        "showVanish": {
+          "name": "Vanish-widget",
+          "description": "Viser vanish-widgetten. Tryk på tasten for at vise/skjule den."
         }
       },
       "vanish": {
@@ -563,6 +567,10 @@
         "check": {
           "name": "Tjek nu",
           "description": "Tjekker nu. Resultatet kommer i chatten."
+        },
+        "interval": {
+          "name": "Auto-opdatering (sekunder)",
+          "description": "Hvor tit der tjekkes automatisk. 0 = deaktiveret. Automatiske tjek skriver ikke i chatten."
         }
       },
       "description": "Samlet addon til MeCraft.dk. Slå hele addonet til/fra her, og find funktionerne i menuerne under.",
@@ -595,6 +603,14 @@
         "icons": {
           "name": "Ikoner",
           "description": "Viser et lille ikon foran hver linje."
+        }
+      },
+      "vanish_list": {
+        "name": "Vanished spillere",
+        "description": "Viser de spillere, der kan være vanished.",
+        "icons": {
+          "name": "Ikoner",
+          "description": "Viser et lille ikon foran overskriften."
         }
       }
     }

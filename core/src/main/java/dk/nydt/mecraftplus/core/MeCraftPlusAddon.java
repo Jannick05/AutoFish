@@ -23,6 +23,7 @@ public class MeCraftPlusAddon extends LabyAddon<MeCraftPlusConfiguration> {
     this.registerCommand(new dk.nydt.mecraftplus.core.vanish.VanishCheckCommand());
     this.labyAPI().hudWidgetRegistry().register(new dk.nydt.mecraftplus.core.hud.AutoFishHudWidget());
     this.labyAPI().hudWidgetRegistry().register(new dk.nydt.mecraftplus.core.hud.AutoFishDebugWidget());
+    this.labyAPI().hudWidgetRegistry().register(new dk.nydt.mecraftplus.core.hud.VanishWidget());
     this.logger().info("[AutoFish] MeCraft+ aktiveret (forfatter: Nydt)");
   }
 

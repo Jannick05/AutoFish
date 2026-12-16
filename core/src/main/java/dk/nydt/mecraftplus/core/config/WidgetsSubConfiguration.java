@@ -17,6 +17,10 @@ public class WidgetsSubConfiguration extends Config {
   @SpriteSlot(x = 4, y = 5, size = 16)
   private final ConfigProperty<Boolean> showDebug = new ConfigProperty<>(true);
 
+  @SwitchSetting(hotkey = true)
+  @SpriteSlot(x = 3, y = 0, size = 16)
+  private final ConfigProperty<Boolean> showVanish = new ConfigProperty<>(true);
+
   // --- Effekter ---
   @SettingSection("effects")
   @SwitchSetting
@@ -26,6 +30,10 @@ public class WidgetsSubConfiguration extends Config {
   @SwitchSetting
   @SpriteSlot(x = 5, y = 0, size = 16)
   private final ConfigProperty<Boolean> specialSound = new ConfigProperty<>(true);
+
+  public ConfigProperty<Boolean> showVanish() {
+    return this.showVanish;
+  }
 
   public ConfigProperty<Boolean> fullBorder() {
     return this.fullBorder;

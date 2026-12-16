@@ -12,9 +12,9 @@ public final class Rarity {
   private static final int MIN_CATCHES = 30;
 
   /**
-   * Farven efter, hvor sjældent du selv har fanget den: den andel af alle dine fangster, genstanden udgør.
-   * Guld er under 1 %, lilla under 3 %, turkis under 8 %, grøn under 20 %, ellers hvid. Har du ikke fanget nok endnu,
-   * bruges en fast rækkefølge.
+   * Farven efter, hvor sjældent du selv har fanget den, målt mod det, du fanger mest af samme slags (fisk for sig,
+   * særlige for sig). Hvid er almindeligt (mindst en fjerdedel af det mest fangede), grøn mindst 10 %, turkis mindst 4 %,
+   * lilla mindst 1,5 %, og guld er endnu sjældnere. Har du ikke fanget nok endnu, bruges en fast rækkefølge.
    */
   public static TextColor of(Kind kind, String name) {
     CatchStats.Totals totals = CatchStats.allTime();
@@ -22,12 +22,14 @@ public final class Rarity {
     if (total < MIN_CATCHES) return fixed(kind, name);
     CatchStats.Entry entry = totals.of(kind).get(name);
     if (entry == null || entry.times <= 0) return NamedTextColor.GOLD;
-    double share = entry.times * 100.0 / total;
-    if (share < 1.0) return NamedTextColor.GOLD;
-    if (share < 3.0) return NamedTextColor.LIGHT_PURPLE;
-    if (share < 8.0) return NamedTextColor.AQUA;
-    if (share < 20.0) return NamedTextColor.GREEN;
-    return NamedTextColor.WHITE;
+    int most = 0;
+    for (CatchStats.Entry other : totals.of(kind).values()) most = Math.max(most, other.times);
+    double ratio = entry.times / (double) most;
+    if (ratio >= 0.25) return NamedTextColor.WHITE;
+    if (ratio >= 0.10) return NamedTextColor.GREEN;
+    if (ratio >= 0.04) return NamedTextColor.AQUA;
+    if (ratio >= 0.015) return NamedTextColor.LIGHT_PURPLE;
+    return NamedTextColor.GOLD;
   }
 
   /** Fast rækkefølge, til der er nok fangster. Fisk er hvide. */

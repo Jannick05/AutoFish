@@ -38,6 +38,7 @@ public class AutoFishDebugWidget extends BackgroundHudWidget<AutoFishDebugWidget
 
   public AutoFishDebugWidget() {
     super("autofish_debug", Config.class);
+    this.setIcon(Icons.glyph(4, 5));
   }
 
   @Override

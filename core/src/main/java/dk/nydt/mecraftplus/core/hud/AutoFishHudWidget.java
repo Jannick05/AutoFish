@@ -55,6 +55,7 @@ public class AutoFishHudWidget extends BackgroundHudWidget<AutoFishHudWidget.Con
 
   public AutoFishHudWidget() {
     super("autofish_stats", Config.class);
+    this.setIcon(Icons.glyph(6, 0));
   }
 
   @Override

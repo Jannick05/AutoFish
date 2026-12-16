@@ -108,7 +108,7 @@ public class StatsActivity extends SimpleActivity {
     for (int i = 0; i < 7; i++) {
       java.time.LocalDate day = today.minusDays(6 - i);
       String label = (i == 6 ? "I dag" : day.getDayOfMonth() + "/" + day.getMonthValue());
-      list.addChild(row("stats-row", null, label, bar(counts[i], max, 12), String.valueOf(counts[i]),
+      list.addChild(row("stats-row", null, label, bar(counts[i], max, 8), String.valueOf(counts[i]),
           i == 6 ? NamedTextColor.WHITE : NamedTextColor.GRAY, NamedTextColor.GREEN, NamedTextColor.AQUA));
     }
   }
@@ -121,9 +121,9 @@ public class StatsActivity extends SimpleActivity {
       list.addChild(row("stats-row", null, "Ingen data", "", "", NamedTextColor.GRAY, NamedTextColor.GRAY));
       return;
     }
-    list.addChild(row("stats-row", null, "Fisk", bar(fish, sum, 12), Math.round(fish * 100f / sum) + " %",
+    list.addChild(row("stats-row", null, "Fisk", bar(fish, sum, 8), Math.round(fish * 100f / sum) + " %",
         NamedTextColor.WHITE, NamedTextColor.GREEN, NamedTextColor.AQUA));
-    list.addChild(row("stats-row", null, "Særlige", bar(special, sum, 12), Math.round(special * 100f / sum) + " %",
+    list.addChild(row("stats-row", null, "Særlige", bar(special, sum, 8), Math.round(special * 100f / sum) + " %",
         NamedTextColor.WHITE, NamedTextColor.GOLD, NamedTextColor.GOLD));
   }
 

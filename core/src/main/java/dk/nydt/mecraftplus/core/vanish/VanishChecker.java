@@ -74,7 +74,14 @@ public final class VanishChecker {
       message("Ingen mulige vanished.");
       if (notifyResult()) Notifier.show(icon(), "Ingen mulige vanished.", 4000L);
     } else {
-      message(hidden.size() + " mulig(e) vanished");
+      Component line = Component.text(hidden.size() + " mulig(e) vanished: ", NamedTextColor.WHITE);
+      boolean first = true;
+      for (String name : hidden) {
+        if (!first) line = line.append(Component.text(", ", NamedTextColor.WHITE));
+        line = line.append(Component.text(name, NamedTextColor.YELLOW));
+        first = false;
+      }
+      send(line);
       if (notifyResult()) Notifier.show(icon(), hidden.size() + " mulig(e) vanished", 8000L);
     }
   }

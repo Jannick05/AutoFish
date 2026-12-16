@@ -55,7 +55,7 @@ public final class VanishChecker {
 
   /** Serveren svarede ikke inden for tiden. */
   public static void failed(String command) {
-    message("Ingen svar fra serveren på " + command.trim() + ". Tjek kommandoen i indstillingerne.");
+    message("Ingen svar fra serveren.");
   }
 
   /** Sammenligner TAB-listen med forslagene og skriver resultatet. */
@@ -70,20 +70,11 @@ public final class VanishChecker {
       names++;
       if (!tabLower.contains(suggestion.toLowerCase(Locale.ROOT))) hidden.add(suggestion);
     }
-    String summary = "TAB: " + tabNames.size() + " spillere, " + command.trim() + ": " + names + " navne.";
     if (hidden.isEmpty()) {
-      message(summary + " Ingen forskel.");
+      message("Ingen mulige vanished.");
       if (notifyResult()) Notifier.show(icon(), "Ingen mulige vanished.", 4000L);
     } else {
-      message(summary);
-      Component line = Component.text("Mulig vanish: ", NamedTextColor.WHITE);
-      boolean first = true;
-      for (String name : new ArrayList<>(hidden)) {
-        if (!first) line = line.append(Component.text(", ", NamedTextColor.WHITE));
-        line = line.append(Component.text(name, NamedTextColor.YELLOW));
-        first = false;
-      }
-      send(line);
+      message(hidden.size() + " mulig(e) vanished");
       dk.nydt.mecraftplus.core.effects.Effects.showVanish(new ArrayList<>(hidden));
       if (notifyResult()) Notifier.show(icon(), hidden.size() + " mulig(e) vanished", 8000L);
     }

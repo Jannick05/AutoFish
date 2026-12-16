@@ -555,14 +555,14 @@
       },
       "vanish": {
         "name": "Vanish Checker",
-        "description": "Finder spillere, der er i forslagene til /k, men ikke står i TAB-listen: de kan være vanished.",
+        "description": "Finder spillere, der kan være vanished.",
         "key": {
           "name": "Tast",
           "description": "Tryk på tasten i spillet for at tjekke. Virker ikke, mens chat eller menuer er åbne."
         },
         "check": {
           "name": "Tjek nu",
-          "description": "Spørger serveren om forslagene og sammenligner med TAB-listen. Resultatet kommer i chatten."
+          "description": "Tjekker nu. Resultatet kommer i chatten."
         },
         "showList": {
           "name": "Liste på skærmen",

@@ -10,7 +10,7 @@ import net.labymod.api.configuration.loader.annotation.SpriteSlot;
 import net.labymod.api.configuration.loader.property.ConfigProperty;
 import net.labymod.api.util.MethodOrder;
 
-/** Kategori: Vanish Checker. Sammenligner TAB-listen med forslagene fra /k (altid /k). */
+/** Kategori: Vanish Checker. */
 public class VanishCheckerSubConfiguration extends Config {
 
   /** Viser de mulige vanished som en liste på skærmen i nogle sekunder. */

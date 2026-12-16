@@ -161,8 +161,13 @@ public class StatsActivity extends SimpleActivity {
     list.addChild(section(heading + " (" + found + "/" + names.size() + " fanget)"));
     for (String name : sorted) {
       list.addChild(row("stats-row", itemId(name), displayName(name), format(sessionEntries.get(name)), format(allEntries.get(name)),
-          allEntries.containsKey(name) ? Rarity.of(kind, name) : NamedTextColor.DARK_GRAY, NamedTextColor.GREEN));
+          allEntries.containsKey(name) ? Rarity.of(kind, name, average(allEntries.get(name))) : NamedTextColor.DARK_GRAY, NamedTextColor.GREEN));
     }
+  }
+
+  /** Gennemsnitligt antal stk. pr. fangst. */
+  private static int average(Entry entry) {
+    return entry == null || entry.times <= 0 ? 1 : (int) Math.max(1L, Math.round(entry.items / (double) entry.times));
   }
 
   private static long items(Entry entry) {

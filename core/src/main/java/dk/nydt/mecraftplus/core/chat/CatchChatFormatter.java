@@ -56,7 +56,7 @@ public class CatchChatFormatter {
         String name = item.group(2).trim();
         String count = item.group(1) == null ? "" : item.group(1) + "x ";
         formatted = Component.text("Du fangede: ", NamedTextColor.GRAY)
-            .append(Component.text(count + name, Rarity.of(Kind.SPECIAL, name)));
+            .append(Component.text(count + name, Rarity.of(Kind.SPECIAL, name, item.group(1) == null ? 1 : Integer.parseInt(item.group(1)))));
       } else {
         Matcher xp = SPECIAL_XP.matcher(text);
         if (inSpecial && xp.matches()) {

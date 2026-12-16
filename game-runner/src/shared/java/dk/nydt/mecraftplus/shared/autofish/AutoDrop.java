@@ -85,17 +85,6 @@ public final class AutoDrop {
     if (remaining > 0 && attempt < MAX_ATTEMPTS) schedule(name, remaining, attempt + 1, ThreadLocalRandom.current().nextLong(600L, 1401L));
   }
 
-  /** Bliver denne genstand smidt af Auto-drop (og skal den markeres i inventory)? */
-  public static boolean wouldDrop(ItemStack stack) {
-    if (stack == null || stack.isEmpty()) return false;
-    MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
-    if (addon == null || !addon.configuration().enabled().get()) return false;
-    var drop = addon.configuration().drop();
-    if (!drop.enabled().get() || !drop.markSlots().get()) return false;
-    String id = itemPath(stack);
-    return drop.shouldDrop(id.replace('_', ' ')) && isCatch(stack, id);
-  }
-
   /** Genstandens id uden "minecraft:", via LabyMods API, så det virker i alle versioner. */
   private static String itemPath(ItemStack stack) {
     return ((net.labymod.api.client.world.item.ItemStack) (Object) stack).getAsItem().getIdentifier().getPath();

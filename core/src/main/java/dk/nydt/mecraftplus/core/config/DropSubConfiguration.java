@@ -19,11 +19,6 @@ public class DropSubConfiguration extends Config {
   @SpriteSlot(x = 0, y = 0, size = 16)
   private final ConfigProperty<Boolean> enabled = new ConfigProperty<>(false);
 
-  @SettingRequires("enabled")
-  @SwitchSetting
-  @SpriteSlot(x = 4, y = 4, size = 16)
-  private final ConfigProperty<Boolean> markSlots = new ConfigProperty<>(true);
-
   /** Pausen fra fangsten til genstanden smides, valgt tilfældigt mellem mindst og højst. */
   @SettingSection("delay")
   @SettingRequires("enabled")
@@ -226,11 +221,6 @@ public class DropSubConfiguration extends Config {
   }
 
   /** True, hvis den fangst (serverens navn, fx "Wheat Seeds") er slået til at blive smidt. */
-  /** Markerer de felter i inventory, som bliver smidt, med en rød kant. */
-  public ConfigProperty<Boolean> markSlots() {
-    return this.markSlots;
-  }
-
   public boolean shouldDrop(String serverName) {
     if (!this.enabled.get() || serverName == null) return false;
     ConfigProperty<Boolean> property = property(serverName.trim().toLowerCase(Locale.ROOT));

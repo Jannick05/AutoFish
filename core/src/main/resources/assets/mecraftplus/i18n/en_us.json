@@ -247,10 +247,6 @@
           "delayMaxMs": {
             "name": "Pause før drop, højst (ms)",
             "description": "Hvor lang tid der højst går fra fangsten, til den smides. Tiden vælges tilfældigt mellem mindst og højst."
-          },
-          "markSlots": {
-            "name": "Markér i inventory",
-            "description": "Farver de felter røde i inventory, hvis genstand bliver smidt automatisk."
           }
         }
       },

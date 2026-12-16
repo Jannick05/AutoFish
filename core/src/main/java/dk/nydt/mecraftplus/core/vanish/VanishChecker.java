@@ -75,7 +75,6 @@ public final class VanishChecker {
       if (notifyResult()) Notifier.show(icon(), "Ingen mulige vanished.", 4000L);
     } else {
       message(hidden.size() + " mulig(e) vanished");
-      dk.nydt.mecraftplus.core.effects.Effects.showVanish(new ArrayList<>(hidden));
       if (notifyResult()) Notifier.show(icon(), hidden.size() + " mulig(e) vanished", 8000L);
     }
   }

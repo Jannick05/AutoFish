@@ -13,11 +13,6 @@ import net.labymod.api.util.MethodOrder;
 /** Kategori: Vanish Checker. */
 public class VanishCheckerSubConfiguration extends Config {
 
-  /** Viser de mulige vanished som en liste på skærmen i nogle sekunder. */
-  @SwitchSetting
-  @SpriteSlot(x = 3, y = 0, size = 16)
-  private final ConfigProperty<Boolean> showList = new ConfigProperty<>(true);
-
   @KeyBindSetting
   @SpriteSlot(x = 5, y = 5, size = 16)
   private final ConfigProperty<Key> key = new ConfigProperty<>(Key.NONE);
@@ -27,10 +22,6 @@ public class VanishCheckerSubConfiguration extends Config {
   @SpriteSlot(x = 0, y = 6, size = 16)
   public void check() {
     VanishChecker.run();
-  }
-
-  public ConfigProperty<Boolean> showList() {
-    return this.showList;
   }
 
   public ConfigProperty<Key> key() {

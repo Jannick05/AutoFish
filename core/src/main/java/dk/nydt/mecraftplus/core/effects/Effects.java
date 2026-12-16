@@ -57,10 +57,7 @@ public final class Effects {
       Map.entry("playerhead", new int[] {3, 4}));
 
   private static volatile boolean inventoryFull = false;
-  private static volatile long vanishUntil = 0L;
-  private static volatile List<String> vanishNames = List.of();
 
-  private static final long VANISH_MS = 12_000L;
 
   /** Lytter på tegningen af spillet og lægger effekterne ovenpå. */
   public static final class Overlay {
@@ -102,14 +99,6 @@ public final class Effects {
     }
   }
 
-  /** Vanish Checkerens mulige vanished vises som en liste på skærmen i nogle sekunder. */
-  public static void showVanish(List<String> names) {
-    var addon = MeCraftPlusAddon.instance;
-    if (addon == null || !addon.configuration().vanish().showList().get()) return;
-    vanishNames = List.copyOf(names);
-    vanishUntil = names.isEmpty() ? 0L : System.currentTimeMillis() + VANISH_MS;
-  }
-
   private static String displayName(String name) {
     return name.equalsIgnoreCase("Music Disc Wait") ? "Diamond Polet" : name;
   }
@@ -139,23 +128,6 @@ public final class Effects {
       canvas.submitRelativeRect(0, 0, (t) - (0), (height) - (0), color);
       canvas.submitRelativeRect(width - t, 0, (width) - (width - t), (height) - (0), color);
     }
-
-    if (now < vanishUntil && !vanishNames.isEmpty()) {
-      float x = 6f, y = 40f;
-      float lines = vanishNames.size() + 1;
-      float boxW = 110f;
-      for (String name : vanishNames) boxW = Math.max(boxW, pipeline.componentRenderer().width(Component.text(name)) + 12f);
-      canvas.submitRelativeRect(x - 3f, y - 3f, (x + boxW) - (x - 3f), (y + lines * 11f + 3f) - (y - 3f), 0x90000000);
-      text(canvas, Component.text("Mulig vanish", NamedTextColor.GOLD), x, y);
-      float yy = y + 11f;
-      for (String name : vanishNames) {
-        text(canvas, Component.text(name, NamedTextColor.YELLOW), x + 4f, yy);
-        yy += 11f;
-      }
-    }
   }
 
-  private static void text(ScreenCanvas canvas, Component component, float x, float y) {
-    canvas.submitComponent(component, x, y, -1, 1);
-  }
 }

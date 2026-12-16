@@ -563,10 +563,6 @@
         "check": {
           "name": "Tjek nu",
           "description": "Tjekker nu. Resultatet kommer i chatten."
-        },
-        "showList": {
-          "name": "Liste på skærmen",
-          "description": "Viser de mulige vanished som en liste i hjørnet af skærmen i nogle sekunder."
         }
       },
       "description": "Samlet addon til MeCraft.dk. Slå hele addonet til/fra her, og find funktionerne i menuerne under.",

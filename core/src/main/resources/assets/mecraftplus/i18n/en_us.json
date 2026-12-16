@@ -595,7 +595,11 @@
       },
       "autofish_debug": {
         "name": "AutoFish debug",
-        "description": "Viser den senest målte tid for hvert trin i AutoFish."
+        "description": "Viser den senest målte tid for hvert trin i AutoFish.",
+        "icons": {
+          "name": "Ikoner",
+          "description": "Viser et lille ikon foran hver linje."
+        }
       }
     }
   }

@@ -12,8 +12,9 @@ public final class Rarity {
   private static final int MIN_CATCHES = 30;
 
   /**
-   * Almindelige fangster er hvide, ualmindelige guld og sjældne gule. Almindeligt er mindst en fjerdedel af det, du
-   * fanger mest af samme slags (fisk for sig, særlige for sig), ualmindeligt mindst 5 %, og resten er sjældent.
+   * Almindelige fangster er hvide, ualmindelige guld, sjældne gule og legendariske aqua. Målt mod det, du fanger mest af
+   * samme slags (fisk for sig, særlige for sig): mindst 25 % er almindeligt, mindst 8 % ualmindeligt, mindst 2 % sjældent,
+   * og under det er legendarisk.
    * Har du ikke fanget nok endnu, bruges en fast liste.
    */
   public static TextColor of(Kind kind, String name) {
@@ -21,15 +22,16 @@ public final class Rarity {
     long total = totals.times(Kind.NORMAL) + totals.times(Kind.SPECIAL);
     if (total < MIN_CATCHES) return fixed(kind, name);
     CatchStats.Entry entry = totals.of(kind).get(name);
-    if (entry == null || entry.times <= 0) return NamedTextColor.YELLOW;
+    if (entry == null || entry.times <= 0) return NamedTextColor.AQUA;
     int most = 0;
     for (CatchStats.Entry other : totals.of(kind).values()) most = Math.max(most, other.times);
     double ratio = entry.times / (double) most;
     if (ratio >= 0.25) return NamedTextColor.WHITE;
-    return ratio >= 0.05 ? NamedTextColor.GOLD : NamedTextColor.YELLOW;
+    if (ratio >= 0.08) return NamedTextColor.GOLD;
+    return ratio >= 0.02 ? NamedTextColor.YELLOW : NamedTextColor.AQUA;
   }
 
-  /** Fast liste, til der er nok fangster: de sjældne er gule, de ualmindelige guld, resten hvide. */
+  /** Fast liste, til der er nok fangster: de legendariske er aqua, de sjældne gule, de ualmindelige guld, resten hvide. */
   private static TextColor fixed(Kind kind, String name) {
     if (kind != Kind.SPECIAL) return NamedTextColor.WHITE;
     switch (name) {
@@ -39,6 +41,7 @@ public final class Rarity {
       case "Prize Pottery Sherd":
       case "Flow Pottery Sherd":
       case "Miner Pottery Sherd":
+        return NamedTextColor.AQUA;
       case "Diamond":
         return NamedTextColor.YELLOW;
       case "Iron Axe":

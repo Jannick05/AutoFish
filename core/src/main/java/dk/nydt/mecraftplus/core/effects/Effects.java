@@ -10,7 +10,7 @@ import net.labymod.api.client.component.Component;
 import net.labymod.api.client.component.format.NamedTextColor;
 import net.labymod.api.client.gui.icon.Icon;
 import net.labymod.api.client.render.RenderPipeline;
-import net.labymod.api.client.render.matrix.Stack;
+import net.labymod.api.client.gui.screen.state.ScreenCanvas;
 import net.labymod.api.client.resources.ResourceLocation;
 import net.labymod.api.event.Phase;
 import net.labymod.api.event.Subscribe;
@@ -70,7 +70,7 @@ public final class Effects {
     public void onRender(GameRenderEvent event) {
       if (event.phase() != Phase.POST) return;
       try {
-        draw(event.stack());
+        draw(event.context().canvas());
       } catch (RuntimeException ignored) {
         // en effekt må aldrig vælte spillet
       }
@@ -129,7 +129,7 @@ public final class Effects {
     return Icon.sprite(ResourceLocation.create("mecraftplus", "textures/drop.png"), cell[0] * 16, cell[1] * 16, 16, 16, 128, 128);
   }
 
-  private static void draw(Stack stack) {
+  private static void draw(ScreenCanvas canvas) {
     var s = settings();
     if (s == null) return;
     long now = System.currentTimeMillis();
@@ -142,10 +142,10 @@ public final class Effects {
       float fade = (biteUntil - now) / (float) BITE_MS;
       int color = ((int) (230 * fade) << 24) | 0xFFFF55;
       float cx = width / 2f, cy = height / 2f, half = 9f + 6f * (1f - fade), t = 2f;
-      pipeline.rectangleRenderer().renderRectangle(stack, cx - half, cy - half, cx + half, cy - half + t, color);
-      pipeline.rectangleRenderer().renderRectangle(stack, cx - half, cy + half - t, cx + half, cy + half, color);
-      pipeline.rectangleRenderer().renderRectangle(stack, cx - half, cy - half, cx - half + t, cy + half, color);
-      pipeline.rectangleRenderer().renderRectangle(stack, cx + half - t, cy - half, cx + half, cy + half, color);
+      canvas.submitRelativeRect(cx - half, cy - half, (cx + half) - (cx - half), (cy - half + t) - (cy - half), color);
+      canvas.submitRelativeRect(cx - half, cy + half - t, (cx + half) - (cx - half), (cy + half) - (cy + half - t), color);
+      canvas.submitRelativeRect(cx - half, cy - half, (cx - half + t) - (cx - half), (cy + half) - (cy - half), color);
+      canvas.submitRelativeRect(cx + half - t, cy - half, (cx + half) - (cx + half - t), (cy + half) - (cy - half), color);
     }
 
     if (inventoryFull && s.fullBorder().get()
@@ -153,10 +153,10 @@ public final class Effects {
       float pulse = 0.5f + 0.5f * (float) Math.sin(now / 250.0);
       int color = ((int) (70 + 110 * pulse) << 24) | 0xFF2222;
       float t = 4f;
-      pipeline.rectangleRenderer().renderRectangle(stack, 0, 0, width, t, color);
-      pipeline.rectangleRenderer().renderRectangle(stack, 0, height - t, width, height, color);
-      pipeline.rectangleRenderer().renderRectangle(stack, 0, 0, t, height, color);
-      pipeline.rectangleRenderer().renderRectangle(stack, width - t, 0, width, height, color);
+      canvas.submitRelativeRect(0, 0, (width) - (0), (t) - (0), color);
+      canvas.submitRelativeRect(0, height - t, (width) - (0), (height) - (height - t), color);
+      canvas.submitRelativeRect(0, 0, (t) - (0), (height) - (0), color);
+      canvas.submitRelativeRect(width - t, 0, (width) - (width - t), (height) - (0), color);
     }
 
     if (now < vanishUntil && !vanishNames.isEmpty()) {
@@ -164,17 +164,17 @@ public final class Effects {
       float lines = vanishNames.size() + 1;
       float boxW = 110f;
       for (String name : vanishNames) boxW = Math.max(boxW, pipeline.componentRenderer().width(Component.text(name)) + 12f);
-      pipeline.rectangleRenderer().renderRectangle(stack, x - 3f, y - 3f, x + boxW, y + lines * 11f + 3f, 0x90000000);
-      text(pipeline, stack, Component.text("Mulig vanish", NamedTextColor.GOLD), x, y);
+      canvas.submitRelativeRect(x - 3f, y - 3f, (x + boxW) - (x - 3f), (y + lines * 11f + 3f) - (y - 3f), 0x90000000);
+      text(canvas, Component.text("Mulig vanish", NamedTextColor.GOLD), x, y);
       float yy = y + 11f;
       for (String name : vanishNames) {
-        text(pipeline, stack, Component.text(name, NamedTextColor.YELLOW), x + 4f, yy);
+        text(canvas, Component.text(name, NamedTextColor.YELLOW), x + 4f, yy);
         yy += 11f;
       }
     }
   }
 
-  private static void text(RenderPipeline pipeline, Stack stack, Component component, float x, float y) {
-    pipeline.componentRenderer().builder().text(component).pos(x, y).shadow(true).render(stack);
+  private static void text(ScreenCanvas canvas, Component component, float x, float y) {
+    canvas.submitComponent(component, x, y, -1, 1);
   }
 }

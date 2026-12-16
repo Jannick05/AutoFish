@@ -12,9 +12,9 @@ import net.labymod.api.client.gui.hud.hudwidget.background.BackgroundHudWidget;
 import net.labymod.api.client.gui.hud.position.HudSize;
 import net.labymod.api.client.gui.icon.Icon;
 import net.labymod.api.client.gui.screen.ScreenContext;
+import net.labymod.api.client.gui.screen.state.ScreenCanvas;
 import net.labymod.api.client.gui.screen.widget.widgets.input.SwitchWidget.SwitchSetting;
 import net.labymod.api.client.render.RenderPipeline;
-import net.labymod.api.client.render.matrix.Stack;
 import net.labymod.api.configuration.loader.property.ConfigProperty;
 
 /**
@@ -88,18 +88,18 @@ public class AutoFishHudWidget extends BackgroundHudWidget<AutoFishHudWidget.Con
     }
     super.render(phase, context, editor, size);
 
-    Stack stack = context.stack();
+    ScreenCanvas canvas = context.canvas();
     float x = PAD;
     float y = PAD;
     for (Row row : rows) {
-      drawCell(pipeline, stack, row, icons, compact, x, y);
+      drawCell(canvas, row, icons, compact, x, y);
       if (compact) {
         x += cell(pipeline, row, icons, compact) + GAP * 2;
       } else {
         y += ROW;
       }
     }
-    if (bar) drawBar(pipeline, stack, width, height);
+    if (bar) drawBar(canvas, width, height);
   }
 
   /** Rækkerne. I den kompakte udgave kun ikon og tal. */
@@ -129,24 +129,23 @@ public class AutoFishHudWidget extends BackgroundHudWidget<AutoFishHudWidget.Con
     return (icons ? ICON + GAP : 0f) + textWidth;
   }
 
-  private static void drawCell(RenderPipeline pipeline, Stack stack, Row row, boolean icons, boolean compact, float x,
-      float y) {
+  private static void drawCell(ScreenCanvas canvas, Row row, boolean icons, boolean compact, float x, float y) {
     float textX = x;
     if (icons) {
-      row.icon().render(stack, x, y + 1f, ICON);
+      canvas.submitIcon(row.icon(), x, y + 1f, ICON, ICON);
       textX += ICON + GAP;
     }
-    pipeline.componentRenderer().builder().text(text(row, compact)).pos(textX, y + 2f).shadow(true).render(stack);
+    canvas.submitComponent(text(row, compact), textX, y + 2f, -1, 1);
   }
 
-  private static void drawBar(RenderPipeline pipeline, Stack stack, float width, float height) {
+  private static void drawBar(ScreenCanvas canvas, float width, float height) {
     float left = AutoFishStats.timeLeftFraction();
     float x = PAD;
     float w = width - PAD * 2;
     float y = height - PAD - 1f;
-    pipeline.rectangleRenderer().renderRectangle(stack, x, y, x + w, y + 2f, 0x80000000);
+    canvas.submitRelativeRect(x, y, w, 2f, 0x80000000);
     int color = left > 0.5f ? 0xFF55FF55 : left > 0.2f ? 0xFFFFAA00 : 0xFFFF5555;
-    if (left > 0f) pipeline.rectangleRenderer().renderRectangle(stack, x, y, x + w * left, y + 2f, color);
+    if (left > 0f) canvas.submitRelativeRect(x, y, w * left, 2f, color);
   }
 
   /** Vises kun i spillet, når AutoFish er slået til, og en session er i gang. */

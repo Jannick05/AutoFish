@@ -55,6 +55,26 @@ public class MessagesSubConfiguration extends Config {
   @SpriteSlot(x = 6, y = 3, size = 16)
   private final ConfigProperty<Integer> almostFullSlots = new ConfigProperty<>(3);
 
+  // --- Opdateringer og effekter ---
+  @SettingSection("extras")
+  @SettingRequires("enabled")
+  @SwitchSetting
+  @SpriteSlot(x = 7, y = 0, size = 16)
+  private final ConfigProperty<Boolean> updateReady = new ConfigProperty<>(true);
+
+  @SettingRequires("enabled")
+  @SwitchSetting
+  @SpriteSlot(x = 6, y = 5, size = 16)
+  private final ConfigProperty<Boolean> specialCatch = new ConfigProperty<>(true);
+
+  public boolean showUpdateReady() {
+    return this.enabled.get() && this.updateReady.get();
+  }
+
+  public boolean showSpecialCatch() {
+    return this.enabled.get() && this.specialCatch.get();
+  }
+
   // --- Vanish Checker ---
   @SettingSection("vanish")
   @SettingRequires("enabled")

@@ -28,10 +28,6 @@ public class WidgetsSubConfiguration extends Config {
   private final ConfigProperty<Boolean> fullBorder = new ConfigProperty<>(true);
 
   @SwitchSetting
-  @SpriteSlot(x = 6, y = 5, size = 16)
-  private final ConfigProperty<Boolean> specialPopup = new ConfigProperty<>(true);
-
-  @SwitchSetting
   @SpriteSlot(x = 5, y = 0, size = 16)
   private final ConfigProperty<Boolean> specialSound = new ConfigProperty<>(true);
 
@@ -41,10 +37,6 @@ public class WidgetsSubConfiguration extends Config {
 
   public ConfigProperty<Boolean> fullBorder() {
     return this.fullBorder;
-  }
-
-  public ConfigProperty<Boolean> specialPopup() {
-    return this.specialPopup;
   }
 
   public ConfigProperty<Boolean> specialSound() {

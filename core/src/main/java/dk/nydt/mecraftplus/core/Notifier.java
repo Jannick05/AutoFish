@@ -13,6 +13,9 @@ public final class Notifier {
   }
 
   public static void show(Icon icon, String text, long durationMs) {
+    // Slås alle beskeder fra under Beskeder, vises ingen notifikationer.
+    MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
+    if (addon != null && !addon.configuration().messages().enabled().get()) return;
     Notification.builder()
         .icon(icon)
         .title(Component.text("MeCraft+"))

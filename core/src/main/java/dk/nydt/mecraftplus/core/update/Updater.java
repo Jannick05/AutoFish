@@ -193,6 +193,8 @@ public final class Updater {
   }
 
   private static void announce() {
+    MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
+    if (addon != null && !addon.configuration().messages().showUpdateReady()) return;
     Laby.labyAPI().minecraft().executeNextTick(() -> Notifier.show(Icons.autoFish(),
         "En ny version af MeCraft+ er hentet. Den bliver aktiv, når du har genstartet spillet.", 8000L));
   }

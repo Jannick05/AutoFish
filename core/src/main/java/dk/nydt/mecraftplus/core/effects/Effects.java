@@ -100,7 +100,7 @@ public final class Effects {
   public static void onSpecial(String name, int count) {
     var s = settings();
     if (s == null) return;
-    if (s.specialPopup().get()) {
+    if (dk.nydt.mecraftplus.core.MeCraftPlusAddon.instance.configuration().messages().showSpecialCatch()) {
       Icon icon = iconFor(name);
       String text = (count > 1 ? count + "x " : "") + displayName(name);
       Laby.labyAPI().minecraft().executeNextTick(() -> Notifier.show(icon, "Særlig fangst: " + text, 6000L));

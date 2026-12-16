@@ -254,8 +254,8 @@
         "name": "Beskeder",
         "description": "Vælg hvilke notifikationer du vil have fra MeCraft+.",
         "enabled": {
-          "name": "Beskeder aktiveret",
-          "description": "Slår alle notifikationer til eller fra. Resten her låses, når den er fra."
+          "name": "Alle notifikationer",
+          "description": "Slår alle notifikationer fra addonet til eller fra. Er den fra, vises ingen, og de enkelte valg herunder låses."
         },
         "autoFishToggled": {
           "name": "AutoFish tændt/slukket",
@@ -289,6 +289,9 @@
           },
           "chat": {
             "name": "Chat"
+          },
+          "extras": {
+            "name": "Opdateringer og fangster"
           }
         },
         "lureBlocked": {
@@ -310,6 +313,14 @@
         "hideCatches": {
           "name": "Skjul fangstbeskeder",
           "description": "Skjuler fangstbeskederne i chatten, fx hvis du bruger widgetten. Tællingen virker stadig."
+        },
+        "updateReady": {
+          "name": "Ny version hentet",
+          "description": "Viser en besked, når en ny version af MeCraft+ er hentet og klar til næste genstart."
+        },
+        "specialCatch": {
+          "name": "Særlig fangst",
+          "description": "Viser en pop-up med genstandens ikon, når du fanger en særlig fangst."
         }
       },
       "colors": {
@@ -540,10 +551,6 @@
         "fullBorder": {
           "name": "Rød ramme ved fuldt inventory",
           "description": "En rød, pulserende ramme om skærmen, når inventory er fuldt, mens du fisker."
-        },
-        "specialPopup": {
-          "name": "Pop-up ved særlig fangst",
-          "description": "En pop-up med genstandens ikon, når du fanger en særlig fangst."
         },
         "specialSound": {
           "name": "Lyd ved særlig fangst",

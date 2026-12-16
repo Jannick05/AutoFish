@@ -46,7 +46,7 @@ public final class Updater {
     installShutdownHook();
     MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
     if (addon == null || !addon.configuration().autoUpdate().get()) return;
-    Laby.labyAPI().taskExecutor().getScheduledPool().execute(Updater::check);
+    Laby.labyAPI().taskExecutor().getScheduledPool().execute(() -> check(true));
   }
 
   private static Path dir() {
@@ -97,12 +97,13 @@ public final class Updater {
     return Files.isRegularFile(fallback) ? fallback : null;
   }
 
-  private static void check() {
+  /** Tjekker GitHub og henter en nyere version. Ved afslutning vises ingen besked (spillet lukker). */
+  private static void check(boolean announceResult) {
     try {
       long local = localStamp();
       long pending = readPendingStamp();
       if (pending > local) {
-        announce();
+        if (announceResult) announce();
         return;
       }
       deletePending();
@@ -147,7 +148,7 @@ public final class Updater {
       }
       Files.move(part, pendingJar(), StandardCopyOption.REPLACE_EXISTING);
       Files.writeString(pendingStamp(), Long.toString(remote));
-      announce();
+      if (announceResult) announce();
     } catch (IOException | RuntimeException | InterruptedException e) {
       LOGGER.warn("[MeCraft+] Kunne ikke tjekke efter opdatering: " + e);
     }
@@ -199,10 +200,26 @@ public final class Updater {
   private static synchronized void installShutdownHook() {
     if (hookInstalled) return;
     hookInstalled = true;
-    Runtime.getRuntime().addShutdownHook(new Thread(Updater::applyPending, "MeCraftPlus-Updater"));
+    Runtime.getRuntime().addShutdownHook(new Thread(Updater::onExit, "MeCraftPlus-Updater"));
   }
 
-  /** Når spillet lukker: starter et lille script, der lægger den hentede jar på plads, når filen er fri. */
+  /** Når spillet lukker: tjekker for en nyere version og henter den (højst et halvt minut), og lægger så en hentet version på plads. */
+  private static void onExit() {
+    MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
+    if (addon != null && addon.configuration().autoUpdate().get()) {
+      Thread check = new Thread(() -> check(false), "MeCraftPlus-ExitCheck");
+      check.setDaemon(true);
+      check.start();
+      try {
+        check.join(30_000L);
+      } catch (InterruptedException ignored) {
+        Thread.currentThread().interrupt();
+      }
+    }
+    applyPending();
+  }
+
+  /** Starter et lille script, der lægger den hentede jar på plads, når filen er fri. */
   private static void applyPending() {
     try {
       long pending = readPendingStamp();

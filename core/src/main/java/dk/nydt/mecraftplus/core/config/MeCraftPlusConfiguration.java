@@ -38,7 +38,7 @@ public class MeCraftPlusConfiguration extends AddonConfig {
   private final VanishCheckerSubConfiguration vanish = new VanishCheckerSubConfiguration();
 
   /** Kategori: Widgets (vis/skjul med tast). */
-  @SpriteSlot(x = 4, y = 0, size = 16)
+  @SpriteSlot(x = 1, y = 6, size = 16)
   private final WidgetsSubConfiguration widgets = new WidgetsSubConfiguration();
 
   /** Kategori: Beskeder. */

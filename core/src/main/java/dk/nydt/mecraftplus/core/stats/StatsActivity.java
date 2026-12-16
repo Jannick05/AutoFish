@@ -161,7 +161,7 @@ public class StatsActivity extends SimpleActivity {
     list.addChild(section(heading + " (" + found + "/" + names.size() + " fanget)"));
     for (String name : sorted) {
       list.addChild(row("stats-row", itemId(name), displayName(name), format(sessionEntries.get(name)), format(allEntries.get(name)),
-          Rarity.of(kind, name), NamedTextColor.GREEN));
+          allEntries.containsKey(name) ? Rarity.of(kind, name) : NamedTextColor.DARK_GRAY, NamedTextColor.GREEN));
     }
   }
 

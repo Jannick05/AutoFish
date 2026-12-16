@@ -544,10 +544,6 @@
             "name": "Effekter"
           }
         },
-        "biteFlash": {
-          "name": "Glimt ved bid",
-          "description": "Et gult glimt rundt om sigtekornet, når der er bid."
-        },
         "fullBorder": {
           "name": "Rød ramme ved fuldt inventory",
           "description": "En rød, pulserende ramme om skærmen, når inventory er fuldt, mens du fisker."

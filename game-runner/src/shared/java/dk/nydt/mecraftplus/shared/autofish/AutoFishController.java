@@ -115,7 +115,6 @@ public final class AutoFishController {
 
   /** Kaldes, når en fisk har bidt. */
   public static void onBite(Minecraft minecraft) {
-    dk.nydt.mecraftplus.core.effects.Effects.onBite();
     if (!isEnabled()) {
       return;
     }

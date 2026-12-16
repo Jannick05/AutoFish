@@ -56,12 +56,10 @@ public final class Effects {
       Map.entry("minerpotterysherd", new int[] {2, 4}),
       Map.entry("playerhead", new int[] {3, 4}));
 
-  private static volatile long biteUntil = 0L;
   private static volatile boolean inventoryFull = false;
   private static volatile long vanishUntil = 0L;
   private static volatile List<String> vanishNames = List.of();
 
-  private static final long BITE_MS = 450L;
   private static final long VANISH_MS = 12_000L;
 
   /** Lytter på tegningen af spillet og lægger effekterne ovenpå. */
@@ -85,13 +83,6 @@ public final class Effects {
     return addon.configuration().widgets();
   }
 
-  /** Der er bid. */
-  public static void onBite() {
-    var s = settings();
-    if (s != null && s.biteFlash().get()) biteUntil = System.currentTimeMillis() + BITE_MS;
-  }
-
-  /** Inventory er fuldt (ingen ledige pladser). */
   public static void setInventoryFull(boolean full) {
     inventoryFull = full;
   }
@@ -137,16 +128,6 @@ public final class Effects {
     float width = window.getScaledWidth();
     float height = window.getScaledHeight();
     RenderPipeline pipeline = Laby.labyAPI().renderPipeline();
-
-    if (now < biteUntil) {
-      float fade = (biteUntil - now) / (float) BITE_MS;
-      int color = ((int) (230 * fade) << 24) | 0xFFFF55;
-      float cx = width / 2f, cy = height / 2f, half = 9f + 6f * (1f - fade), t = 2f;
-      canvas.submitRelativeRect(cx - half, cy - half, (cx + half) - (cx - half), (cy - half + t) - (cy - half), color);
-      canvas.submitRelativeRect(cx - half, cy + half - t, (cx + half) - (cx - half), (cy + half) - (cy + half - t), color);
-      canvas.submitRelativeRect(cx - half, cy - half, (cx - half + t) - (cx - half), (cy + half) - (cy - half), color);
-      canvas.submitRelativeRect(cx + half - t, cy - half, (cx + half) - (cx + half - t), (cy + half) - (cy - half), color);
-    }
 
     if (inventoryFull && s.fullBorder().get()
         && dk.nydt.mecraftplus.core.autofish.AutoFishStats.sessionActive()) {

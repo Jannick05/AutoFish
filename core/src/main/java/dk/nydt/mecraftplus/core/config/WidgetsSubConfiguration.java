@@ -20,20 +20,12 @@ public class WidgetsSubConfiguration extends Config {
   // --- Effekter ---
   @SettingSection("effects")
   @SwitchSetting
-  @SpriteSlot(x = 7, y = 3, size = 16)
-  private final ConfigProperty<Boolean> biteFlash = new ConfigProperty<>(true);
-
-  @SwitchSetting
   @SpriteSlot(x = 5, y = 3, size = 16)
   private final ConfigProperty<Boolean> fullBorder = new ConfigProperty<>(true);
 
   @SwitchSetting
   @SpriteSlot(x = 5, y = 0, size = 16)
   private final ConfigProperty<Boolean> specialSound = new ConfigProperty<>(true);
-
-  public ConfigProperty<Boolean> biteFlash() {
-    return this.biteFlash;
-  }
 
   public ConfigProperty<Boolean> fullBorder() {
     return this.fullBorder;

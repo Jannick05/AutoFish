@@ -2,6 +2,7 @@ package dk.nydt.mecraftplus.core.hud;
 
 import dk.nydt.mecraftplus.core.Icons;
 import dk.nydt.mecraftplus.core.MeCraftPlusAddon;
+import dk.nydt.mecraftplus.core.poi.MineScanner;
 import dk.nydt.mecraftplus.core.poi.Poi;
 import dk.nydt.mecraftplus.core.poi.Pois;
 import java.util.ArrayList;
@@ -43,6 +44,13 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
     @SwitchSetting
     private final ConfigProperty<Boolean> mineBrick = new ConfigProperty<>(true);
 
+    @SwitchSetting
+    private final ConfigProperty<Boolean> contents = new ConfigProperty<>(true);
+
+    public boolean mineContents() {
+      return this.contents.get();
+    }
+
     /** Om stedet skal vises i widgetten. */
     public boolean shows(Poi poi) {
       return switch (poi) {
@@ -69,9 +77,22 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
     boolean icons = this.config.icons().get();
     for (Poi poi : Poi.values()) {
       if (!this.config.shows(poi)) continue;
-      lines.add(new Line(icons ? Icons.glyph(poi.iconX(), poi.iconY()) : null, Component.text(poi.shortTitle() + ": ", NamedTextColor.GRAY).append(status(poi, now))));
+      lines.add(new Line(icons ? Icons.glyph(poi.iconX(), poi.iconY()) : null, Component.text(poi.shortTitle() + ": ", NamedTextColor.GRAY).append(status(poi, now))
+          .append(contents(poi))));
     }
     renderLines(phase, context, editor, size, lines, false, -1f);
+  }
+
+  /** Indholdet af Skolens mine, når man er i nærheden af den. */
+  private Component contents(Poi poi) {
+    MineScanner.Count count = MineScanner.school();
+    if (poi != Poi.MINE_SCHOOL || count == null || !this.config.mineContents()) return Component.empty();
+    Component text = count.air() == 0
+        ? Component.text(" Urørt", NamedTextColor.GREEN)
+        : Component.empty();
+    return text
+        .append(Component.text(" L:" + count.lapis(), NamedTextColor.BLUE))
+        .append(Component.text(" D:" + count.diamond(), NamedTextColor.AQUA));
   }
 
   private static Component status(Poi poi, long now) {

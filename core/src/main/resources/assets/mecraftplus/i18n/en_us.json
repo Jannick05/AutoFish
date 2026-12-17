@@ -731,6 +731,10 @@
         "mineBrick": {
           "name": "Murstensminen",
           "description": "Næste reset aflæses fra minens skilt, når du er i nærheden af det."
+        },
+        "contents": {
+          "name": "Indhold i Skole-minen",
+          "description": "Viser lapis (L), diamant (D) og om minen er urørt, når du er i nærheden."
         }
       }
     }

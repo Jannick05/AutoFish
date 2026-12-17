@@ -7,8 +7,6 @@ import net.minecraft.world.entity.player.Player;
 
 /** Afgør, om en spiller skal tegnes gennem vægge: kun venner med addonet. */
 public final class SeeThrough {
-  /** Sat, mens et rustningsstykke på sådan en ven tegnes. */
-  public static boolean armor = false;
 
   private SeeThrough() {}
 

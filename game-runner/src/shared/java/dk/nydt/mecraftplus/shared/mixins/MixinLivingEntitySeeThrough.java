@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Tegner hele modellen af en ven med addonet uden dybdetest, så den ses gennem vægge.
- * Bruger tekstens gennemsigtige tegnemåde med spillerens skin. Ting i hånden tegnes normalt.
+ * Bruger tekstens gennemsigtige tegnemåde med spillerens skin. Rustning og ting i hånden tegnes normalt.
  */
 @Mixin(LivingEntityRenderer.class)
 public abstract class MixinLivingEntitySeeThrough {

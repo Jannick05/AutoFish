@@ -67,8 +67,6 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
       if (!this.config.shows(poi)) continue;
       lines.add(new Line(icons ? Icons.glyph(poi.iconX(), poi.iconY()) : null, Component.text(poi.shortTitle() + ": ", NamedTextColor.GRAY).append(status(poi, now))));
     }
-    // Uden noget valgt skal widgetten stadig kunne ses og flyttes i editoren.
-    if (lines.isEmpty() && editor) lines.add(new Line(null, Component.text("POIs", NamedTextColor.GRAY)));
     renderLines(phase, context, editor, size, lines, false, -1f);
   }
 
@@ -91,9 +89,6 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
 
   @Override
   public boolean isVisibleInGame() {
-    boolean any = false;
-    for (Poi poi : Poi.values()) any |= this.config.shows(poi);
-    if (!any) return false;
     MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
     return this.isEnabled() && addon != null
         && addon.configuration().enabled().get()

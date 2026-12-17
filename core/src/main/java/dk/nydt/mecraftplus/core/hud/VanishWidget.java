@@ -24,6 +24,20 @@ public class VanishWidget extends RowHudWidget<VanishWidget.Config> {
     public ConfigProperty<Boolean> icons() {
       return this.icons;
     }
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> count = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> names = new ConfigProperty<>(true);
+
+    public boolean count() {
+      return this.count.get();
+    }
+
+    public boolean names() {
+      return this.names.get();
+    }
   }
 
   public VanishWidget() {
@@ -45,8 +59,8 @@ public class VanishWidget extends RowHudWidget<VanishWidget.Config> {
     }
 
     List<Line> lines = new ArrayList<>();
-    lines.add(new Line(icons ? Icons.vanish() : null, title));
-    for (Component name : names) lines.add(new Line(null, name));
+    if (this.config.count()) lines.add(new Line(icons ? Icons.vanish() : null, title));
+    if (this.config.names()) for (Component name : names) lines.add(new Line(null, name));
     renderLines(phase, context, editor, size, lines, false, -1f);
   }
 

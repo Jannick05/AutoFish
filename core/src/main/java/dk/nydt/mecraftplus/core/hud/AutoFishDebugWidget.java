@@ -26,6 +26,37 @@ public class AutoFishDebugWidget extends RowHudWidget<AutoFishDebugWidget.Config
     public ConfigProperty<Boolean> icons() {
       return this.icons;
     }
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> toNormal = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> biteWait = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> reaction = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> toLure = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> recast = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> cycle = new ConfigProperty<>(true);
+
+    /** Om linjen skal vises. */
+    public boolean shows(String label) {
+      return switch (label) {
+        case "Skift til normal" -> this.toNormal.get();
+        case "Ventede på bid" -> this.biteWait.get();
+        case "Reaktion" -> this.reaction.get();
+        case "Skift til Lure" -> this.toLure.get();
+        case "Nyt kast" -> this.recast.get();
+        case "Hel runde" -> this.cycle.get();
+        default -> true;
+      };
+    }
   }
 
   private record Row(Icon icon, String label, String value) {}
@@ -39,7 +70,7 @@ public class AutoFishDebugWidget extends RowHudWidget<AutoFishDebugWidget.Config
   public void render(RenderPhase phase, ScreenContext context, boolean editor, HudSize size) {
     boolean icons = this.config.icons().get();
     List<Line> lines = new ArrayList<>();
-    for (Row row : rows()) lines.add(new Line(icons ? row.icon() : null, text(row)));
+    for (Row row : rows()) if (this.config.shows(row.label())) lines.add(new Line(icons ? row.icon() : null, text(row)));
     renderLines(phase, context, editor, size, lines, false, -1f);
   }
 

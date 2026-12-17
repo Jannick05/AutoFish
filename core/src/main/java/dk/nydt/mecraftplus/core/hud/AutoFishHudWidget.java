@@ -39,6 +39,37 @@ public class AutoFishHudWidget extends RowHudWidget<AutoFishHudWidget.Config> {
       return this.icons;
     }
 
+    @SwitchSetting
+    private final ConfigProperty<Boolean> session = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> catches = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> perHour = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> special = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> missed = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> rods = new ConfigProperty<>(true);
+
+    /** Om linjen skal vises. */
+    public boolean shows(String label) {
+      return switch (label) {
+        case "Session" -> this.session.get();
+        case "Fangster" -> this.catches.get();
+        case "Pr. time" -> this.perHour.get();
+        case "Særlige" -> this.special.get();
+        case "Missede" -> this.missed.get();
+        case "Stænger" -> this.rods.get();
+        default -> true;
+      };
+    }
+
     public ConfigProperty<Boolean> timeBar() {
       return this.timeBar;
     }
@@ -56,20 +87,16 @@ public class AutoFishHudWidget extends RowHudWidget<AutoFishHudWidget.Config> {
     boolean compact = this.config.compact().get();
     boolean icons = this.config.icons().get();
     List<Line> lines = new ArrayList<>();
-    for (Row row : rows(compact)) lines.add(new Line(icons ? row.icon() : null, text(row, compact)));
+    for (Row row : rows()) if (this.config.shows(row.label())) lines.add(new Line(icons ? row.icon() : null, text(row, compact)));
     float bar = this.config.timeBar().get() ? AutoFishStats.timeLeftFraction() : -1f;
     renderLines(phase, context, editor, size, lines, compact, bar);
   }
 
   /** Rækkerne. I den kompakte udgave kun ikon og tal. */
-  private static List<Row> rows(boolean compact) {
+  private static List<Row> rows() {
     List<Row> rows = new ArrayList<>();
     rows.add(new Row(Icons.glyph(0, 1), "Session", sessionText()));
     rows.add(new Row(Icons.glyph(1, 0), "Fangster", String.valueOf(AutoFishStats.catches())));
-    if (compact) {
-      rows.add(new Row(Icons.glyph(6, 5), "Særlige", String.valueOf(AutoFishStats.special())));
-      return rows;
-    }
     rows.add(new Row(Icons.glyph(6, 0), "Pr. time", String.valueOf(AutoFishStats.catchesPerHour())));
     rows.add(new Row(Icons.glyph(6, 5), "Særlige", String.valueOf(AutoFishStats.special())));
     rows.add(new Row(Icons.glyph(7, 5), "Missede", String.valueOf(AutoFishStats.misses())));

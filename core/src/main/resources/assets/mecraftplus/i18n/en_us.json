@@ -627,6 +627,30 @@
         "timeBar": {
           "name": "Tidsbjælke",
           "description": "En bjælke nederst viser, hvor meget af tiden uden fiskeri der er tilbage, før sessionen slutter."
+        },
+        "session": {
+          "name": "Session",
+          "description": "Viser Session i widgetten."
+        },
+        "catches": {
+          "name": "Fangster",
+          "description": "Viser Fangster i widgetten."
+        },
+        "perHour": {
+          "name": "Pr. time",
+          "description": "Viser Pr. time i widgetten."
+        },
+        "special": {
+          "name": "Særlige",
+          "description": "Viser Særlige i widgetten."
+        },
+        "missed": {
+          "name": "Missede",
+          "description": "Viser Missede i widgetten."
+        },
+        "rods": {
+          "name": "Stænger",
+          "description": "Viser Stænger i widgetten."
         }
       },
       "autofish_debug": {
@@ -635,6 +659,30 @@
         "icons": {
           "name": "Ikoner",
           "description": "Viser et lille ikon foran hver linje."
+        },
+        "toNormal": {
+          "name": "Skift til normal",
+          "description": "Viser Skift til normal i widgetten."
+        },
+        "biteWait": {
+          "name": "Ventede på bid",
+          "description": "Viser Ventede på bid i widgetten."
+        },
+        "reaction": {
+          "name": "Reaktion",
+          "description": "Viser Reaktion i widgetten."
+        },
+        "toLure": {
+          "name": "Skift til Lure",
+          "description": "Viser Skift til Lure i widgetten."
+        },
+        "recast": {
+          "name": "Nyt kast",
+          "description": "Viser Nyt kast i widgetten."
+        },
+        "cycle": {
+          "name": "Hel runde",
+          "description": "Viser Hel runde i widgetten."
         }
       },
       "vanish_list": {
@@ -643,6 +691,14 @@
         "icons": {
           "name": "Ikoner",
           "description": "Viser et lille ikon foran overskriften."
+        },
+        "count": {
+          "name": "Antal",
+          "description": "Viser Antal i widgetten."
+        },
+        "names": {
+          "name": "Navne",
+          "description": "Viser Navne i widgetten."
         }
       },
       "pois": {

@@ -35,6 +35,14 @@ public abstract class RowHudWidget<T extends BackgroundHudWidget.BackgroundHudWi
    */
   protected void renderLines(RenderPhase phase, ScreenContext context, boolean editor, HudSize size,
       List<Line> lines, boolean inline, float bar) {
+    if (lines.isEmpty() && bar < 0f) {
+      // Alt er slået fra: intet i spillet, men stadig noget at tage fat i i editoren.
+      if (!editor) {
+        if (!phase.canRender()) size.set(0f, 0f);
+        return;
+      }
+      lines = List.of(new Line(null, Component.text("Tom widget")));
+    }
     float total = 0f;
     float widest = 0f;
     for (Line line : lines) {

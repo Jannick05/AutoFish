@@ -13,11 +13,6 @@ public class FriendsSubConfiguration extends Config {
   @SpriteSlot(x = 2, y = 6, size = 16)
   private final ConfigProperty<Boolean> share = new ConfigProperty<>(true);
 
-  /** Venner med addonet får et glow-omrids. */
-  @SwitchSetting
-  @SpriteSlot(x = 3, y = 7, size = 16)
-  private final ConfigProperty<Boolean> friendGlow = new ConfigProperty<>(false);
-
   /** Hele modellen af venner med addonet tegnes gennem vægge. */
   @SwitchSetting
   @SpriteSlot(x = 3, y = 0, size = 16)
@@ -25,10 +20,6 @@ public class FriendsSubConfiguration extends Config {
 
   public ConfigProperty<Boolean> share() {
     return this.share;
-  }
-
-  public ConfigProperty<Boolean> friendGlow() {
-    return this.friendGlow;
   }
 
   public ConfigProperty<Boolean> friendSeeThrough() {

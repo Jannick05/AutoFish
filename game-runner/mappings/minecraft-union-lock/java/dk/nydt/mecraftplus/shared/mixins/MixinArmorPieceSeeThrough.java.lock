@@ -1,0 +1,9 @@
+minecraft-union-lock 1
+version 1.21.11 1.21.11
+com/mojang/blaze3d/vertex/PoseStack 1.21.11
+net/minecraft/client/renderer/SubmitNodeCollector 1.21.11
+net/minecraft/client/renderer/entity/layers/HumanoidArmorLayer 1.21.11
+net/minecraft/client/renderer/entity/layers/HumanoidArmorLayer.renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V 1.21.11
+net/minecraft/client/renderer/entity/state/HumanoidRenderState 1.21.11
+net/minecraft/world/entity/EquipmentSlot 1.21.11
+net/minecraft/world/item/ItemStack 1.21.11

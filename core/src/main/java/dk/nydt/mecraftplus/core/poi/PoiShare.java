@@ -47,12 +47,6 @@ public class PoiShare {
   private static final Map<UUID, Long> ADDON_FRIENDS = new ConcurrentHashMap<>();
   private int ticks = 0;
 
-  /** Om spilleren skal gløde: indstillingen er slået til, og det er en ven med addonet. */
-  public static boolean glows(UUID player) {
-    MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
-    return addon != null && addon.configuration().friends().friendGlow().get() && hasAddon(player);
-  }
-
   /** Om hele spilleren skal tegnes gennem vægge. */
   public static boolean seesThrough(UUID player) {
     MeCraftPlusAddon addon = MeCraftPlusAddon.instance;

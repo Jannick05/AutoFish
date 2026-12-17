@@ -5,23 +5,16 @@ import dk.nydt.mecraftplus.core.MeCraftPlusAddon;
 import dk.nydt.mecraftplus.core.vanish.VanishChecker;
 import java.util.ArrayList;
 import java.util.List;
-import net.labymod.api.Laby;
 import net.labymod.api.client.component.Component;
 import net.labymod.api.client.component.format.NamedTextColor;
 import net.labymod.api.client.gui.hud.hudwidget.background.BackgroundHudWidget;
 import net.labymod.api.client.gui.hud.position.HudSize;
 import net.labymod.api.client.gui.screen.ScreenContext;
-import net.labymod.api.client.gui.screen.state.ScreenCanvas;
 import net.labymod.api.client.gui.screen.widget.widgets.input.SwitchWidget.SwitchSetting;
-import net.labymod.api.client.render.RenderPipeline;
 import net.labymod.api.configuration.loader.property.ConfigProperty;
 
 /** Viser de mulige vanished spillere fra seneste tjek. */
-public class VanishWidget extends BackgroundHudWidget<VanishWidget.Config> {
-  private static final float PAD = 3f;
-  private static final float ICON = 10f;
-  private static final float GAP = 3f;
-  private static final float ROW = 12f;
+public class VanishWidget extends RowHudWidget<VanishWidget.Config> {
 
   /** Indstillinger for widgetten. */
   public static class Config extends BackgroundHudWidget.BackgroundHudWidgetConfig {
@@ -51,30 +44,10 @@ public class VanishWidget extends BackgroundHudWidget<VanishWidget.Config> {
       for (String name : hidden) names.add(Component.text(name, NamedTextColor.YELLOW));
     }
 
-    RenderPipeline pipeline = Laby.labyAPI().renderPipeline();
-    float widest = (icons ? ICON + GAP : 0f) + pipeline.componentRenderer().width(title);
-    for (Component name : names) widest = Math.max(widest, pipeline.componentRenderer().width(name));
-    float width = Math.max(PAD * 2 + widest, 40f);
-    float height = PAD * 2 + ROW * (names.size() + 1);
-
-    if (!phase.canRender()) {
-      size.set(width, height);
-      return;
-    }
-    super.render(phase, context, editor, size);
-
-    ScreenCanvas canvas = context.canvas();
-    float x = PAD;
-    if (icons) {
-      canvas.submitIcon(Icons.vanish(), PAD, PAD + 1f, ICON, ICON);
-      x += ICON + GAP;
-    }
-    canvas.submitComponent(title, x, PAD + 2f, -1, 1);
-    float y = PAD + ROW;
-    for (Component name : names) {
-      canvas.submitComponent(name, PAD, y + 2f, -1, 1);
-      y += ROW;
-    }
+    List<Line> lines = new ArrayList<>();
+    lines.add(new Line(icons ? Icons.vanish() : null, title));
+    for (Component name : names) lines.add(new Line(null, name));
+    renderLines(phase, context, editor, size, lines, false, -1f);
   }
 
   @Override

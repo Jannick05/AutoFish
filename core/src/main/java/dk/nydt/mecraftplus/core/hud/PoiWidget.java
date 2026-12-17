@@ -6,19 +6,14 @@ import dk.nydt.mecraftplus.core.poi.Poi;
 import dk.nydt.mecraftplus.core.poi.Pois;
 import java.util.ArrayList;
 import java.util.List;
-import net.labymod.api.Laby;
 import net.labymod.api.client.component.Component;
 import net.labymod.api.client.component.format.NamedTextColor;
 import net.labymod.api.client.gui.hud.hudwidget.background.BackgroundHudWidget;
 import net.labymod.api.client.gui.hud.position.HudSize;
 import net.labymod.api.client.gui.screen.ScreenContext;
-import net.labymod.api.client.gui.screen.state.ScreenCanvas;
-import net.labymod.api.client.render.RenderPipeline;
 
 /** Viser, hvornår stederne sidst blev røvet, og hvornår de er klar igen. */
-public class PoiWidget extends BackgroundHudWidget<BackgroundHudWidget.BackgroundHudWidgetConfig> {
-  private static final float PAD = 3f;
-  private static final float ROW = 12f;
+public class PoiWidget extends RowHudWidget<BackgroundHudWidget.BackgroundHudWidgetConfig> {
 
   public PoiWidget() {
     super("pois", BackgroundHudWidget.BackgroundHudWidgetConfig.class);
@@ -27,30 +22,12 @@ public class PoiWidget extends BackgroundHudWidget<BackgroundHudWidget.Backgroun
 
   @Override
   public void render(RenderPhase phase, ScreenContext context, boolean editor, HudSize size) {
-    List<Component> lines = new ArrayList<>();
+    List<Line> lines = new ArrayList<>();
     long now = System.currentTimeMillis();
     for (Poi poi : Poi.values()) {
-      lines.add(Component.text(poi.title() + ": ", NamedTextColor.GRAY).append(status(poi, now)));
+      lines.add(new Line(null, Component.text(poi.title() + ": ", NamedTextColor.GRAY).append(status(poi, now))));
     }
-
-    RenderPipeline pipeline = Laby.labyAPI().renderPipeline();
-    float widest = 0f;
-    for (Component line : lines) widest = Math.max(widest, pipeline.componentRenderer().width(line));
-    float width = PAD * 2 + widest;
-    float height = PAD * 2 + ROW * lines.size();
-
-    if (!phase.canRender()) {
-      size.set(width, height);
-      return;
-    }
-    super.render(phase, context, editor, size);
-
-    ScreenCanvas canvas = context.canvas();
-    float y = PAD;
-    for (Component line : lines) {
-      canvas.submitComponent(line, PAD, y + 2f, -1, 1);
-      y += ROW;
-    }
+    renderLines(phase, context, editor, size, lines, false, -1f);
   }
 
   private static Component status(Poi poi, long now) {

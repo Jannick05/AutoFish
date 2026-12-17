@@ -5,27 +5,20 @@ import dk.nydt.mecraftplus.core.MeCraftPlusAddon;
 import dk.nydt.mecraftplus.core.autofish.AutoFishStats;
 import java.util.ArrayList;
 import java.util.List;
-import net.labymod.api.Laby;
 import net.labymod.api.client.component.Component;
 import net.labymod.api.client.component.format.NamedTextColor;
 import net.labymod.api.client.gui.hud.hudwidget.background.BackgroundHudWidget;
 import net.labymod.api.client.gui.hud.position.HudSize;
 import net.labymod.api.client.gui.icon.Icon;
 import net.labymod.api.client.gui.screen.ScreenContext;
-import net.labymod.api.client.gui.screen.state.ScreenCanvas;
 import net.labymod.api.client.gui.screen.widget.widgets.input.SwitchWidget.SwitchSetting;
-import net.labymod.api.client.render.RenderPipeline;
 import net.labymod.api.configuration.loader.property.ConfigProperty;
 
 /**
  * Viser den aktuelle fiskesession med ikoner: tid, fangster, fangster pr. time, særlige, missede og stænger.
  * En bjælke nederst viser, hvor meget af tiden uden fiskeri der er tilbage, før sessionen slutter.
  */
-public class AutoFishHudWidget extends BackgroundHudWidget<AutoFishHudWidget.Config> {
-  private static final float PAD = 3f;
-  private static final float ICON = 10f;
-  private static final float GAP = 3f;
-  private static final float ROW = 12f;
+public class AutoFishHudWidget extends RowHudWidget<AutoFishHudWidget.Config> {
 
   /** Indstillinger for widgetten. */
   public static class Config extends BackgroundHudWidget.BackgroundHudWidgetConfig {
@@ -60,47 +53,12 @@ public class AutoFishHudWidget extends BackgroundHudWidget<AutoFishHudWidget.Con
 
   @Override
   public void render(RenderPhase phase, ScreenContext context, boolean editor, HudSize size) {
-    Config config = this.config;
-    boolean compact = config.compact().get();
-    boolean icons = config.icons().get();
-    boolean bar = config.timeBar().get();
-    List<Row> rows = rows(compact);
-    RenderPipeline pipeline = Laby.labyAPI().renderPipeline();
-
-    float width;
-    float height;
-    if (compact) {
-      width = PAD * 2;
-      for (Row row : rows) width += cell(pipeline, row, icons, compact) + GAP * 2;
-      width -= GAP * 2;
-      height = PAD * 2 + ROW;
-    } else {
-      float widest = 0f;
-      for (Row row : rows) widest = Math.max(widest, cell(pipeline, row, icons, compact));
-      width = PAD * 2 + widest;
-      height = PAD * 2 + ROW * rows.size();
-    }
-    if (bar) height += 4f;
-    width = Math.max(width, 40f);
-
-    if (!phase.canRender()) {
-      size.set(width, height);
-      return;
-    }
-    super.render(phase, context, editor, size);
-
-    ScreenCanvas canvas = context.canvas();
-    float x = PAD;
-    float y = PAD;
-    for (Row row : rows) {
-      drawCell(canvas, row, icons, compact, x, y);
-      if (compact) {
-        x += cell(pipeline, row, icons, compact) + GAP * 2;
-      } else {
-        y += ROW;
-      }
-    }
-    if (bar) drawBar(canvas, width, height);
+    boolean compact = this.config.compact().get();
+    boolean icons = this.config.icons().get();
+    List<Line> lines = new ArrayList<>();
+    for (Row row : rows(compact)) lines.add(new Line(icons ? row.icon() : null, text(row, compact)));
+    float bar = this.config.timeBar().get() ? AutoFishStats.timeLeftFraction() : -1f;
+    renderLines(phase, context, editor, size, lines, compact, bar);
   }
 
   /** Rækkerne. I den kompakte udgave kun ikon og tal. */
@@ -123,30 +81,6 @@ public class AutoFishHudWidget extends BackgroundHudWidget<AutoFishHudWidget.Con
     Component value = Component.text(row.value(), NamedTextColor.WHITE);
     if (compact) return value;
     return Component.text(row.label() + ": ", NamedTextColor.GRAY).append(value);
-  }
-
-  private static float cell(RenderPipeline pipeline, Row row, boolean icons, boolean compact) {
-    float textWidth = pipeline.componentRenderer().width(text(row, compact));
-    return (icons ? ICON + GAP : 0f) + textWidth;
-  }
-
-  private static void drawCell(ScreenCanvas canvas, Row row, boolean icons, boolean compact, float x, float y) {
-    float textX = x;
-    if (icons) {
-      canvas.submitIcon(row.icon(), x, y + 1f, ICON, ICON);
-      textX += ICON + GAP;
-    }
-    canvas.submitComponent(text(row, compact), textX, y + 2f, -1, 1);
-  }
-
-  private static void drawBar(ScreenCanvas canvas, float width, float height) {
-    float left = AutoFishStats.timeLeftFraction();
-    float x = PAD;
-    float w = width - PAD * 2;
-    float y = height - PAD - 1f;
-    canvas.submitRelativeRect(x, y, w, 2f, 0x80000000);
-    int color = left > 0.5f ? 0xFF55FF55 : left > 0.2f ? 0xFFFFAA00 : 0xFFFF5555;
-    if (left > 0f) canvas.submitRelativeRect(x, y, w * left, 2f, color);
   }
 
   /** Vises kun i spillet, når AutoFish er slået til, og en session er i gang. */

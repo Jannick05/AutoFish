@@ -4,25 +4,19 @@ import dk.nydt.mecraftplus.core.Icons;
 import dk.nydt.mecraftplus.core.MeCraftPlusAddon;
 import dk.nydt.mecraftplus.core.autofish.AutoFishStats;
 import dk.nydt.mecraftplus.core.autofish.AutoFishTimings;
+import java.util.ArrayList;
 import java.util.List;
-import net.labymod.api.Laby;
 import net.labymod.api.client.component.Component;
 import net.labymod.api.client.component.format.NamedTextColor;
 import net.labymod.api.client.gui.hud.hudwidget.background.BackgroundHudWidget;
 import net.labymod.api.client.gui.hud.position.HudSize;
 import net.labymod.api.client.gui.icon.Icon;
 import net.labymod.api.client.gui.screen.ScreenContext;
-import net.labymod.api.client.gui.screen.state.ScreenCanvas;
 import net.labymod.api.client.gui.screen.widget.widgets.input.SwitchWidget.SwitchSetting;
-import net.labymod.api.client.render.RenderPipeline;
 import net.labymod.api.configuration.loader.property.ConfigProperty;
 
 /** Debug: viser den senest målte tid for hvert trin i AutoFish, med ikoner, i samme stil som tælleren. */
-public class AutoFishDebugWidget extends BackgroundHudWidget<AutoFishDebugWidget.Config> {
-  private static final float PAD = 3f;
-  private static final float ICON = 10f;
-  private static final float GAP = 3f;
-  private static final float ROW = 12f;
+public class AutoFishDebugWidget extends RowHudWidget<AutoFishDebugWidget.Config> {
 
   /** Indstillinger for widgetten. */
   public static class Config extends BackgroundHudWidget.BackgroundHudWidgetConfig {
@@ -44,34 +38,9 @@ public class AutoFishDebugWidget extends BackgroundHudWidget<AutoFishDebugWidget
   @Override
   public void render(RenderPhase phase, ScreenContext context, boolean editor, HudSize size) {
     boolean icons = this.config.icons().get();
-    List<Row> rows = rows();
-    RenderPipeline pipeline = Laby.labyAPI().renderPipeline();
-
-    float widest = 0f;
-    for (Row row : rows) {
-      float textWidth = pipeline.componentRenderer().width(text(row));
-      widest = Math.max(widest, (icons ? ICON + GAP : 0f) + textWidth);
-    }
-    float width = Math.max(PAD * 2 + widest, 40f);
-    float height = PAD * 2 + ROW * rows.size();
-
-    if (!phase.canRender()) {
-      size.set(width, height);
-      return;
-    }
-    super.render(phase, context, editor, size);
-
-    ScreenCanvas canvas = context.canvas();
-    float y = PAD;
-    for (Row row : rows) {
-      float textX = PAD;
-      if (icons) {
-        canvas.submitIcon(row.icon(), PAD, y + 1f, ICON, ICON);
-        textX += ICON + GAP;
-      }
-      canvas.submitComponent(text(row), textX, y + 2f, -1, 1);
-      y += ROW;
-    }
+    List<Line> lines = new ArrayList<>();
+    for (Row row : rows()) lines.add(new Line(icons ? row.icon() : null, text(row)));
+    renderLines(phase, context, editor, size, lines, false, -1f);
   }
 
   /** Trinnene i den rækkefølge, de sker: skift, bid, indhaling, skift, kast. */

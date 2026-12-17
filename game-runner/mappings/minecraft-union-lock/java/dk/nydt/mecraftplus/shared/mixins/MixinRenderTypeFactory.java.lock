@@ -1,0 +1,6 @@
+minecraft-union-lock 1
+version 1.21.11 1.21.11
+net/minecraft/client/renderer/rendertype/RenderSetup 1.21.11
+net/minecraft/client/renderer/rendertype/RenderType 1.21.11
+net/minecraft/client/renderer/rendertype/RenderType.create(Ljava/lang/String;Lnet/minecraft/client/renderer/rendertype/RenderSetup;)Lnet/minecraft/client/renderer/rendertype/RenderType; 1.21.11
+net/minecraft/client/renderer/rendertype/RenderType.toString()Ljava/lang/String; 1.21.11

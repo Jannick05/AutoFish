@@ -18,6 +18,15 @@ public class FriendsSubConfiguration extends Config {
   @SpriteSlot(x = 3, y = 0, size = 16)
   private final ConfigProperty<Boolean> friendSeeThrough = new ConfigProperty<>(false);
 
+  /** ESP: boks, navn, afstand og liv på venner med addonet. */
+  @SwitchSetting
+  @SpriteSlot(x = 3, y = 7, size = 16)
+  private final ConfigProperty<Boolean> friendEsp = new ConfigProperty<>(false);
+
+  public ConfigProperty<Boolean> friendEsp() {
+    return this.friendEsp;
+  }
+
   public ConfigProperty<Boolean> share() {
     return this.share;
   }

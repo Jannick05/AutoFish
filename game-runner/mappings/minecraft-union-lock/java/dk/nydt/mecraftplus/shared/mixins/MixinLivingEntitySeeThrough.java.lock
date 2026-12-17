@@ -5,6 +5,4 @@ net/minecraft/client/renderer/entity/LivingEntityRenderer.getRenderType(Lnet/min
 net/minecraft/client/renderer/entity/LivingEntityRenderer.getTextureLocation(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)Lnet/minecraft/resources/Identifier; 1.21.11
 net/minecraft/client/renderer/entity/state/LivingEntityRenderState 1.21.11
 net/minecraft/client/renderer/rendertype/RenderType 1.21.11
-net/minecraft/client/renderer/rendertype/RenderTypes 1.21.11
-net/minecraft/client/renderer/rendertype/RenderTypes.textSeeThrough(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType; 1.21.11
 net/minecraft/resources/Identifier 1.21.11

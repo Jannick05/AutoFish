@@ -621,6 +621,10 @@
         "friendSeeThrough": {
           "name": "Vis venner gennem vægge",
           "description": "Tegner hele personen gennem vægge for LabyMod-venner med MeCraft+. Vennen skal have Del med venner slået til. Kun på MeCraft."
+        },
+        "friendEsp": {
+          "name": "ESP på venner",
+          "description": "Boks, navn, afstand og liv på venner med MeCraft+, også gennem vægge."
         }
       }
     },

@@ -53,6 +53,12 @@ public class PoiShare {
     return addon != null && addon.configuration().friends().friendSeeThrough().get() && hasAddon(player);
   }
 
+  /** Om spilleren skal have ESP: indstillingen er slået til, og det er en ven med addonet. */
+  public static boolean esp(UUID player) {
+    MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
+    return addon != null && addon.configuration().friends().friendEsp().get() && hasAddon(player);
+  }
+
   private static boolean hasAddon(UUID player) {
     Long seen = ADDON_FRIENDS.get(player);
     if (seen == null || System.currentTimeMillis() - seen > COUNT_TTL_MS) return false;

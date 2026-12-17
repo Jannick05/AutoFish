@@ -10,6 +10,8 @@ public final class SeeThrough {
 
   /** Sat, mens et rustningsstykke på sådan en ven tegnes. */
   public static boolean armor = false;
+  /** Sat, mens tingen i hånden på sådan en ven tegnes. */
+  public static boolean hand = false;
 
   private SeeThrough() {}
 

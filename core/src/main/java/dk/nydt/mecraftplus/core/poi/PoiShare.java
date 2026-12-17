@@ -68,10 +68,9 @@ public class PoiShare {
   }
 
   private static boolean hasAddon(UUID player) {
-    return true;
-    //Long seen = ADDON_FRIENDS.get(player);
-    //if (seen == null || System.currentTimeMillis() - seen > COUNT_TTL_MS) return false;
-    //return onMecraft();
+    Long seen = ADDON_FRIENDS.get(player);
+    if (seen == null || System.currentTimeMillis() - seen > COUNT_TTL_MS) return false;
+    return onMecraft();
   }
 
   /** En vens tælling af minen, eller null hvis ingen ven er ved den lige nu. */

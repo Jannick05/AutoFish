@@ -26,16 +26,26 @@ public class MineScanner {
 
   /** Seneste tælling, eller null når man ikke er i nærheden af minen. */
   public static Count school() {
-    return school;
+    return school != null ? school : PoiShare.remote(Poi.MINE_SCHOOL);
   }
 
   public static Count gym() {
-    return gym;
+    return gym != null ? gym : PoiShare.remote(Poi.MINE_GYM);
   }
 
   /** Murstensminen: kun antallet af mursten bruges; luft siger ikke noget her. */
   public static Count brick() {
-    return brick;
+    return brick != null ? brick : PoiShare.remote(Poi.MINE_BRICK);
+  }
+
+  /** Vores egen tælling (uden venners), til deling. */
+  static Count local(Poi poi) {
+    return switch (poi) {
+      case MINE_SCHOOL -> school;
+      case MINE_GYM -> gym;
+      case MINE_BRICK -> brick;
+      default -> null;
+    };
   }
 
   @Subscribe

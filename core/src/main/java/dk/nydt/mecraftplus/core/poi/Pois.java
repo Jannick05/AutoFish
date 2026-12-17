@@ -29,6 +29,8 @@ public final class Pois {
 
   private static final class Data {
     Map<String, Long> last = new HashMap<>();
+    /** Hvornår hver værdi blev set; bruges, når venners oplysninger flettes ind. */
+    Map<String, Long> seen = new HashMap<>();
   }
 
   private static Data data = new Data();
@@ -40,7 +42,10 @@ public final class Pois {
     if (!Files.isRegularFile(file)) return;
     try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
       Data loaded = GSON.fromJson(reader, Data.class);
-      if (loaded != null && loaded.last != null) data = loaded;
+      if (loaded != null && loaded.last != null) {
+        if (loaded.seen == null) loaded.seen = new HashMap<>();
+        data = loaded;
+      }
     } catch (IOException | RuntimeException e) {
       LOGGER.warn("[MeCraft+] Kunne ikke læse POIs: " + e);
     }
@@ -48,7 +53,21 @@ public final class Pois {
 
   /** Stedet er lige blevet røvet, eller minen resat på det givne tidspunkt. */
   public static synchronized void record(Poi poi, long millis) {
+    store(poi, millis, System.currentTimeMillis());
+  }
+
+  /** En vens oplysning: bruges kun, hvis den er set senere end vores egen. */
+  static synchronized void merge(Poi poi, long millis, long seen) {
+    if (seen > seen(poi)) store(poi, millis, seen);
+  }
+
+  static synchronized long seen(Poi poi) {
+    return data.seen.getOrDefault(poi.name(), 0L);
+  }
+
+  private static void store(Poi poi, long millis, long seen) {
     data.last.put(poi.name(), millis);
+    data.seen.put(poi.name(), seen);
     try (Writer writer = Files.newBufferedWriter(file(), StandardCharsets.UTF_8)) {
       GSON.toJson(data, writer);
     } catch (IOException | RuntimeException e) {

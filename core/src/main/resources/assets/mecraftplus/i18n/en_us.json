@@ -609,6 +609,10 @@
         "gymSave": {
           "name": "Gem tidspunkt",
           "description": "Gemmer tidspunktet i feltet ovenfor."
+        },
+        "share": {
+          "name": "Del med venner",
+          "description": "Deler POI-tider og mineindhold med dine LabyMod-venner, der også har MeCraft+. Kun på MeCraft. Venner kan se, når du er ved en mine."
         }
       }
     },

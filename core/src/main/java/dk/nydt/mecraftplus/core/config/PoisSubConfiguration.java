@@ -6,6 +6,7 @@ import net.labymod.api.Laby;
 import net.labymod.api.client.component.Component;
 import net.labymod.api.client.component.format.NamedTextColor;
 import net.labymod.api.client.gui.screen.widget.widgets.input.ButtonWidget.ButtonSetting;
+import net.labymod.api.client.gui.screen.widget.widgets.input.SwitchWidget.SwitchSetting;
 import net.labymod.api.client.gui.screen.widget.widgets.input.TextFieldWidget.TextFieldSetting;
 import net.labymod.api.configuration.loader.Config;
 import net.labymod.api.configuration.loader.annotation.SpriteSlot;
@@ -15,6 +16,15 @@ import net.labymod.api.util.MethodOrder;
 
 /** Kategori: POIs. PVP-minernes resettider sættes her. */
 public class PoisSubConfiguration extends Config {
+
+  /** Del POI-oplysninger med LabyMod-venner, der også har addonet. */
+  @SwitchSetting
+  @SpriteSlot(x = 2, y = 6, size = 16)
+  private final ConfigProperty<Boolean> share = new ConfigProperty<>(true);
+
+  public ConfigProperty<Boolean> share() {
+    return this.share;
+  }
 
   @SettingSection("school")
   @TextFieldSetting

@@ -50,13 +50,13 @@ public class PoiShare {
   /** Om spilleren skal gløde: indstillingen er slået til, og det er en ven med addonet. */
   public static boolean glows(UUID player) {
     MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
-    return addon != null && addon.configuration().friendGlow().get() && hasAddon(player);
+    return addon != null && addon.configuration().friends().friendGlow().get() && hasAddon(player);
   }
 
   /** Om hele spilleren skal tegnes gennem vægge. */
   public static boolean seesThrough(UUID player) {
     MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
-    return addon != null && addon.configuration().friendSeeThrough().get() && hasAddon(player);
+    return addon != null && addon.configuration().friends().friendSeeThrough().get() && hasAddon(player);
   }
 
   private static boolean hasAddon(UUID player) {
@@ -74,7 +74,7 @@ public class PoiShare {
 
   /** Om vi deler og modtager POI-oplysninger. */
   private static boolean active() {
-    return onMecraft() && MeCraftPlusAddon.instance.configuration().pois().share().get();
+    return onMecraft() && MeCraftPlusAddon.instance.configuration().friends().share().get();
   }
 
   private static boolean onMecraft() {

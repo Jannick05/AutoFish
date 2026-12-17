@@ -25,16 +25,6 @@ public class MeCraftPlusConfiguration extends AddonConfig {
   @SpriteSlot(x = 7, y = 0, size = 16)
   private final ConfigProperty<Boolean> autoUpdate = new ConfigProperty<>(true);
 
-  /** Venner på LabyMod, der også har addonet, får et glow-omrids. */
-  @SwitchSetting
-  @SpriteSlot(x = 3, y = 7, size = 16)
-  private final ConfigProperty<Boolean> friendGlow = new ConfigProperty<>(false);
-
-  /** Hele modellen af venner med addonet tegnes gennem vægge. */
-  @SwitchSetting
-  @SpriteSlot(x = 3, y = 0, size = 16)
-  private final ConfigProperty<Boolean> friendSeeThrough = new ConfigProperty<>(false);
-
   /** Kategori: AutoFish. */
   @SpriteSlot(x = 1, y = 0, size = 16)
   private final AutoFishSubConfiguration autofish = new AutoFishSubConfiguration();
@@ -51,6 +41,10 @@ public class MeCraftPlusConfiguration extends AddonConfig {
   @SpriteSlot(x = 2, y = 6, size = 16)
   private final PoisSubConfiguration pois = new PoisSubConfiguration();
 
+  /** Kategori: Venner. */
+  @SpriteSlot(x = 4, y = 7, size = 16)
+  private final FriendsSubConfiguration friends = new FriendsSubConfiguration();
+
   /** Kategori: Widgets (vis/skjul med tast). */
   @SpriteSlot(x = 1, y = 6, size = 16)
   private final WidgetsSubConfiguration widgets = new WidgetsSubConfiguration();
@@ -64,14 +58,6 @@ public class MeCraftPlusConfiguration extends AddonConfig {
     return this.enabled;
   }
 
-  public ConfigProperty<Boolean> friendGlow() {
-    return this.friendGlow;
-  }
-
-  public ConfigProperty<Boolean> friendSeeThrough() {
-    return this.friendSeeThrough;
-  }
-
   public ConfigProperty<Boolean> autoUpdate() {
     return this.autoUpdate;
   }
@@ -82,6 +68,10 @@ public class MeCraftPlusConfiguration extends AddonConfig {
 
   public VanishCheckerSubConfiguration vanish() {
     return this.vanish;
+  }
+
+  public FriendsSubConfiguration friends() {
+    return this.friends;
   }
 
   public PoisSubConfiguration pois() {

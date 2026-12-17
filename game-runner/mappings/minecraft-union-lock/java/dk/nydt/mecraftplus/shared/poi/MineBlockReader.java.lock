@@ -16,10 +16,13 @@ net/minecraft/world/level/LevelAccessor 1.21.11
 net/minecraft/world/level/LevelAccessor.getChunkSource()Lnet/minecraft/world/level/chunk/ChunkSource; 1.21.11
 net/minecraft/world/level/block/Block 1.21.11
 net/minecraft/world/level/block/Blocks 1.21.11
+net/minecraft/world/level/block/Blocks.COBBLESTONE:Lnet/minecraft/world/level/block/Block; 1.21.11
 net/minecraft/world/level/block/Blocks.DEEPSLATE_DIAMOND_ORE:Lnet/minecraft/world/level/block/Block; 1.21.11
+net/minecraft/world/level/block/Blocks.DEEPSLATE_EMERALD_ORE:Lnet/minecraft/world/level/block/Block; 1.21.11
 net/minecraft/world/level/block/Blocks.DEEPSLATE_LAPIS_ORE:Lnet/minecraft/world/level/block/Block; 1.21.11
 net/minecraft/world/level/block/Blocks.DIAMOND_ORE:Lnet/minecraft/world/level/block/Block; 1.21.11
 net/minecraft/world/level/block/Blocks.DIRT:Lnet/minecraft/world/level/block/Block; 1.21.11
+net/minecraft/world/level/block/Blocks.EMERALD_ORE:Lnet/minecraft/world/level/block/Block; 1.21.11
 net/minecraft/world/level/block/Blocks.LAPIS_ORE:Lnet/minecraft/world/level/block/Block; 1.21.11
 net/minecraft/world/level/block/Blocks.STONE:Lnet/minecraft/world/level/block/Block; 1.21.11
 net/minecraft/world/level/block/state/BlockBehaviour 1.21.11

@@ -83,15 +83,20 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
     renderLines(phase, context, editor, size, lines, false, -1f);
   }
 
-  /** Indholdet af Skolens mine, når man er i nærheden af den. */
+  /** Indholdet af en PVP-mine, når man er i nærheden af den. */
   private Component contents(Poi poi) {
-    MineScanner.Count count = MineScanner.school();
-    if (poi != Poi.MINE_SCHOOL || count == null || !this.config.mineContents()) return Component.empty();
+    MineScanner.Count count = switch (poi) {
+      case MINE_SCHOOL -> MineScanner.school();
+      case MINE_GYM -> MineScanner.gym();
+      default -> null;
+    };
+    if (count == null || !this.config.mineContents()) return Component.empty();
     Component text = count.air() == 0
         ? Component.text(" Urørt", NamedTextColor.GREEN)
         : Component.empty();
     if (count.lapis() > 0) text = text.append(Component.text(" L:" + count.lapis(), NamedTextColor.BLUE));
     if (count.diamond() > 0) text = text.append(Component.text(" D:" + count.diamond(), NamedTextColor.AQUA));
+    if (count.emerald() > 0) text = text.append(Component.text(" E:" + count.emerald(), NamedTextColor.GREEN));
     return text;
   }
 

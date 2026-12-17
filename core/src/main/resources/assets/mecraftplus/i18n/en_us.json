@@ -651,6 +651,26 @@
         "icons": {
           "name": "Ikoner",
           "description": "Viser et lille ikon foran hver linje."
+        },
+        "bank": {
+          "name": "Bank",
+          "description": "Viser Bank i widgetten."
+        },
+        "depot": {
+          "name": "Gym depot",
+          "description": "Viser Gym depot i widgetten."
+        },
+        "detention": {
+          "name": "Eftersidning",
+          "description": "Viser Eftersidning i widgetten."
+        },
+        "mineSchool": {
+          "name": "PVP mine Skolen",
+          "description": "Viser PVP mine Skolen i widgetten."
+        },
+        "mineGym": {
+          "name": "PVP mine Gym",
+          "description": "Viser PVP mine Gym i widgetten."
         }
       }
     }

@@ -24,6 +24,32 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
     public ConfigProperty<Boolean> icons() {
       return this.icons;
     }
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> bank = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> depot = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> detention = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> mineSchool = new ConfigProperty<>(true);
+
+    @SwitchSetting
+    private final ConfigProperty<Boolean> mineGym = new ConfigProperty<>(true);
+
+    /** Om stedet skal vises i widgetten. */
+    public boolean shows(Poi poi) {
+      return switch (poi) {
+        case BANK -> this.bank.get();
+        case DEPOT -> this.depot.get();
+        case DETENTION -> this.detention.get();
+        case MINE_SCHOOL -> this.mineSchool.get();
+        case MINE_GYM -> this.mineGym.get();
+      };
+    }
   }
 
 
@@ -38,8 +64,11 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
     long now = System.currentTimeMillis();
     boolean icons = this.config.icons().get();
     for (Poi poi : Poi.values()) {
+      if (!this.config.shows(poi)) continue;
       lines.add(new Line(icons ? Icons.glyph(poi.iconX(), poi.iconY()) : null, Component.text(poi.shortTitle() + ": ", NamedTextColor.GRAY).append(status(poi, now))));
     }
+    // Uden noget valgt skal widgetten stadig kunne ses og flyttes i editoren.
+    if (lines.isEmpty() && editor) lines.add(new Line(null, Component.text("POIs", NamedTextColor.GRAY)));
     renderLines(phase, context, editor, size, lines, false, -1f);
   }
 
@@ -62,6 +91,9 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
 
   @Override
   public boolean isVisibleInGame() {
+    boolean any = false;
+    for (Poi poi : Poi.values()) any |= this.config.shows(poi);
+    if (!any) return false;
     MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
     return this.isEnabled() && addon != null
         && addon.configuration().enabled().get()

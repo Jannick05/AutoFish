@@ -24,6 +24,9 @@ public class MeCraftPlusAddon extends LabyAddon<MeCraftPlusConfiguration> {
     this.labyAPI().hudWidgetRegistry().register(new dk.nydt.mecraftplus.core.hud.AutoFishHudWidget());
     this.labyAPI().hudWidgetRegistry().register(new dk.nydt.mecraftplus.core.hud.AutoFishDebugWidget());
     this.labyAPI().hudWidgetRegistry().register(new dk.nydt.mecraftplus.core.hud.VanishWidget());
+    dk.nydt.mecraftplus.core.poi.Pois.load();
+    this.registerListener(new dk.nydt.mecraftplus.core.poi.PoiChatListener());
+    this.labyAPI().hudWidgetRegistry().register(new dk.nydt.mecraftplus.core.hud.PoiWidget());
     this.logger().info("[AutoFish] MeCraft+ aktiveret (forfatter: Nydt)");
   }
 

@@ -555,6 +555,10 @@
         "showVanish": {
           "name": "Vanish-widget",
           "description": "Viser vanish-widgetten. Tryk på tasten for at vise/skjule den."
+        },
+        "showPois": {
+          "name": "POI-widget",
+          "description": "Viser POI-widgetten. Tryk på tasten for at vise/skjule den."
         }
       },
       "vanish": {
@@ -578,6 +582,42 @@
         "name": "Statistik",
         "description": "Viser alt, du har fanget: pr. genstand, i den aktuelle session og i alt. Fangster registreres altid.",
         "text": "Åbn"
+      },
+      "pois": {
+        "name": "POIs",
+        "description": "Steder der kan røves, og PVP-minernes reset.",
+        "header": {
+          "school": {
+            "name": "PVP mine Skolen"
+          },
+          "gym": {
+            "name": "PVP mine Gym"
+          }
+        },
+        "schoolTime": {
+          "name": "Sidst resat (tt:mm)",
+          "description": "Klokken minen sidst blev resat. Tomt felt betyder nu. Tryk på Gem bagefter."
+        },
+        "schoolSave": {
+          "name": "Gem tidspunkt",
+          "description": "Gemmer tidspunktet i feltet ovenfor."
+        },
+        "schoolInterval": {
+          "name": "Reset-interval (minutter)",
+          "description": "Hvor tit minen resætter. Tomt = ikke kendt."
+        },
+        "gymTime": {
+          "name": "Sidst resat (tt:mm)",
+          "description": "Klokken minen sidst blev resat. Tomt felt betyder nu. Tryk på Gem bagefter."
+        },
+        "gymSave": {
+          "name": "Gem tidspunkt",
+          "description": "Gemmer tidspunktet i feltet ovenfor."
+        },
+        "gymInterval": {
+          "name": "Reset-interval (minutter)",
+          "description": "Hvor tit minen resætter. Tomt = ikke kendt."
+        }
       }
     },
     "hudWidget": {
@@ -612,6 +652,10 @@
           "name": "Ikoner",
           "description": "Viser et lille ikon foran overskriften."
         }
+      },
+      "pois": {
+        "name": "POIs",
+        "description": "Viser røverier og PVP-minernes næste reset."
       }
     }
   }

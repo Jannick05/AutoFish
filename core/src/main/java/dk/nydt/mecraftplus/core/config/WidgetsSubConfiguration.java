@@ -21,6 +21,10 @@ public class WidgetsSubConfiguration extends Config {
   @SpriteSlot(x = 3, y = 0, size = 16)
   private final ConfigProperty<Boolean> showVanish = new ConfigProperty<>(true);
 
+  @SwitchSetting(hotkey = true)
+  @SpriteSlot(x = 4, y = 0, size = 16)
+  private final ConfigProperty<Boolean> showPois = new ConfigProperty<>(true);
+
   // --- Effekter ---
   @SettingSection("effects")
   @SwitchSetting
@@ -33,6 +37,10 @@ public class WidgetsSubConfiguration extends Config {
 
   public ConfigProperty<Boolean> showVanish() {
     return this.showVanish;
+  }
+
+  public ConfigProperty<Boolean> showPois() {
+    return this.showPois;
   }
 
   public ConfigProperty<Boolean> fullBorder() {

@@ -38,18 +38,17 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
     long now = System.currentTimeMillis();
     boolean icons = this.config.icons().get();
     for (Poi poi : Poi.values()) {
-      lines.add(new Line(icons ? Icons.glyph(poi.iconX(), poi.iconY()) : null, Component.text(poi.title() + ": ", NamedTextColor.GRAY).append(status(poi, now))));
+      lines.add(new Line(icons ? Icons.glyph(poi.iconX(), poi.iconY()) : null, Component.text(poi.shortTitle() + ": ", NamedTextColor.GRAY).append(status(poi, now))));
     }
     renderLines(phase, context, editor, size, lines, false, -1f);
   }
 
   private static Component status(Poi poi, long now) {
     long last = Pois.last(poi);
-    if (last == 0L) return Component.text(poi.mine() ? "ingen tid sat" : "ikke set", NamedTextColor.DARK_GRAY);
+    if (last == 0L) return Component.text("-", NamedTextColor.DARK_GRAY);
     if (poi.mine()) {
       long next = Pois.nextReset(last, poi.cooldownMinutes(), now);
-      return Component.text("om " + Pois.duration(next - now) + " (kl. " + Pois.clock(next) + ")",
-          NamedTextColor.WHITE);
+      return Component.text(Pois.duration(next - now), NamedTextColor.WHITE);
     }
     int minutes = poi.cooldownMinutes();
     if (minutes <= 0) {
@@ -58,7 +57,7 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
     long left = last + minutes * 60_000L - now;
     return left <= 0L
         ? Component.text("Klar", NamedTextColor.GREEN)
-        : Component.text("om " + Pois.duration(left), NamedTextColor.WHITE);
+        : Component.text(Pois.duration(left), NamedTextColor.WHITE);
   }
 
   @Override

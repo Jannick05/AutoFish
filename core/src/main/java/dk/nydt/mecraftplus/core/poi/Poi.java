@@ -34,6 +34,17 @@ public enum Poi {
     return this.iconY;
   }
 
+  /** Kort navn til widgetten. */
+  public String shortTitle() {
+    return switch (this) {
+      case BANK -> "Bank";
+      case DEPOT -> "Depot";
+      case DETENTION -> "Efters.";
+      case MINE_SCHOOL -> "Skole";
+      case MINE_GYM -> "Gym";
+    };
+  }
+
   public String title() {
     return this.title;
   }

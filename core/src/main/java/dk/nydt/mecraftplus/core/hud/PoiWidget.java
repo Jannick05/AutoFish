@@ -90,9 +90,9 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
     Component text = count.air() == 0
         ? Component.text(" Urørt", NamedTextColor.GREEN)
         : Component.empty();
-    return text
-        .append(Component.text(" L:" + count.lapis(), NamedTextColor.BLUE))
-        .append(Component.text(" D:" + count.diamond(), NamedTextColor.AQUA));
+    if (count.lapis() > 0) text = text.append(Component.text(" L:" + count.lapis(), NamedTextColor.BLUE));
+    if (count.diamond() > 0) text = text.append(Component.text(" D:" + count.diamond(), NamedTextColor.AQUA));
+    return text;
   }
 
   private static Component status(Poi poi, long now) {

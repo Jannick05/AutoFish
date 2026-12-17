@@ -56,11 +56,8 @@ public class PoiWidget extends BackgroundHudWidget<BackgroundHudWidget.Backgroun
   private static Component status(Poi poi, long now) {
     long last = Pois.last(poi);
     if (last == 0L) return Component.text(poi.mine() ? "ingen tid sat" : "ikke set", NamedTextColor.DARK_GRAY);
-    MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
     if (poi.mine()) {
-      int minutes = addon == null ? 0 : addon.configuration().pois().intervalMinutes(poi);
-      if (minutes <= 0) return Component.text("resat kl. " + Pois.clock(last), NamedTextColor.WHITE);
-      long next = Pois.nextReset(last, minutes, now);
+      long next = Pois.nextReset(last, poi.cooldownMinutes(), now);
       return Component.text("om " + Pois.duration(next - now) + " (kl. " + Pois.clock(next) + ")",
           NamedTextColor.WHITE);
     }

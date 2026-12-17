@@ -6,9 +6,9 @@ public enum Poi {
   BANK("Banken", 0, false),
   DEPOT("Gym depot", 0, false),
   DETENTION("Eftersidning", 0, false),
-  // Minerne skriver ikke noget i chatten: tidspunkt og interval sættes i menuen.
-  MINE_SCHOOL("PVP mine Skolen", 0, true),
-  MINE_GYM("PVP mine Gym", 0, true);
+  // Minerne skriver ikke noget i chatten: tidspunktet sættes i menuen. Intervallet er fast.
+  MINE_SCHOOL("PVP mine Skolen", 50, true),
+  MINE_GYM("PVP mine Gym", 120, true);
 
   private final String title;
   private final int cooldownMinutes;

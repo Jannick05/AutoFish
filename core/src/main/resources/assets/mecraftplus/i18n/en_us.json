@@ -602,10 +602,6 @@
           "name": "Gem tidspunkt",
           "description": "Gemmer tidspunktet i feltet ovenfor."
         },
-        "schoolInterval": {
-          "name": "Reset-interval (minutter)",
-          "description": "Hvor tit minen resætter. Tomt = ikke kendt."
-        },
         "gymTime": {
           "name": "Sidst resat (tt:mm)",
           "description": "Klokken minen sidst blev resat. Tomt felt betyder nu. Tryk på Gem bagefter."
@@ -613,10 +609,6 @@
         "gymSave": {
           "name": "Gem tidspunkt",
           "description": "Gemmer tidspunktet i feltet ovenfor."
-        },
-        "gymInterval": {
-          "name": "Reset-interval (minutter)",
-          "description": "Hvor tit minen resætter. Tomt = ikke kendt."
         }
       }
     },

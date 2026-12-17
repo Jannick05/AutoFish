@@ -28,10 +28,6 @@ public class PoisSubConfiguration extends Config {
     save(Poi.MINE_SCHOOL, this.schoolTime.get());
   }
 
-  @TextFieldSetting
-  @SpriteSlot(x = 5, y = 6, size = 16)
-  private final ConfigProperty<String> schoolInterval = new ConfigProperty<>("");
-
   @SettingSection("gym")
   @TextFieldSetting
   @SpriteSlot(x = 3, y = 6, size = 16)
@@ -42,22 +38,6 @@ public class PoisSubConfiguration extends Config {
   @SpriteSlot(x = 4, y = 6, size = 16)
   public void gymSave() {
     save(Poi.MINE_GYM, this.gymTime.get());
-  }
-
-  @TextFieldSetting
-  @SpriteSlot(x = 5, y = 6, size = 16)
-  private final ConfigProperty<String> gymInterval = new ConfigProperty<>("");
-
-  /** Minens interval i minutter; 0 = ikke sat. */
-  public int intervalMinutes(Poi poi) {
-    String text = poi == Poi.MINE_SCHOOL ? this.schoolInterval.get() : this.gymInterval.get();
-    try {
-      int minutes = Integer.parseInt(text.trim());
-      if (minutes > 0) return minutes;
-    } catch (NumberFormatException ignored) {
-      // Tomt eller ikke et tal: brug standarden.
-    }
-    return poi.cooldownMinutes();
   }
 
   private static void save(Poi poi, String text) {

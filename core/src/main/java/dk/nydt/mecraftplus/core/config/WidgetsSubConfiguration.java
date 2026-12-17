@@ -22,7 +22,7 @@ public class WidgetsSubConfiguration extends Config {
   private final ConfigProperty<Boolean> showVanish = new ConfigProperty<>(true);
 
   @SwitchSetting(hotkey = true)
-  @SpriteSlot(x = 4, y = 0, size = 16)
+  @SpriteSlot(x = 2, y = 6, size = 16)
   private final ConfigProperty<Boolean> showPois = new ConfigProperty<>(true);
 
   // --- Effekter ---

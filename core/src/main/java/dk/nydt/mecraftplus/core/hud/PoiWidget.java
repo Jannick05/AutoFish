@@ -22,7 +22,7 @@ public class PoiWidget extends BackgroundHudWidget<BackgroundHudWidget.Backgroun
 
   public PoiWidget() {
     super("pois", BackgroundHudWidget.BackgroundHudWidgetConfig.class);
-    this.setIcon(Icons.glyph(4, 0));
+    this.setIcon(Icons.glyph(2, 6));
   }
 
   @Override

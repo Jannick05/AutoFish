@@ -18,34 +18,34 @@ public class PoisSubConfiguration extends Config {
 
   @SettingSection("school")
   @TextFieldSetting
-  @SpriteSlot(x = 0, y = 1, size = 16)
+  @SpriteSlot(x = 3, y = 6, size = 16)
   private final ConfigProperty<String> schoolTime = new ConfigProperty<>("");
 
   @MethodOrder(after = "schoolTime")
   @ButtonSetting(text = "Gem")
-  @SpriteSlot(x = 0, y = 2, size = 16)
+  @SpriteSlot(x = 4, y = 6, size = 16)
   public void schoolSave() {
     save(Poi.MINE_SCHOOL, this.schoolTime.get());
   }
 
   @TextFieldSetting
-  @SpriteSlot(x = 1, y = 1, size = 16)
+  @SpriteSlot(x = 5, y = 6, size = 16)
   private final ConfigProperty<String> schoolInterval = new ConfigProperty<>("");
 
   @SettingSection("gym")
   @TextFieldSetting
-  @SpriteSlot(x = 0, y = 1, size = 16)
+  @SpriteSlot(x = 3, y = 6, size = 16)
   private final ConfigProperty<String> gymTime = new ConfigProperty<>("");
 
   @MethodOrder(after = "gymTime")
   @ButtonSetting(text = "Gem")
-  @SpriteSlot(x = 0, y = 2, size = 16)
+  @SpriteSlot(x = 4, y = 6, size = 16)
   public void gymSave() {
     save(Poi.MINE_GYM, this.gymTime.get());
   }
 
   @TextFieldSetting
-  @SpriteSlot(x = 1, y = 1, size = 16)
+  @SpriteSlot(x = 5, y = 6, size = 16)
   private final ConfigProperty<String> gymInterval = new ConfigProperty<>("");
 
   /** Minens interval i minutter; 0 = ikke sat. */

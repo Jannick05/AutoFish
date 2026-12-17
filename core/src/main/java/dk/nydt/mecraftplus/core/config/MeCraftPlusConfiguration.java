@@ -38,7 +38,7 @@ public class MeCraftPlusConfiguration extends AddonConfig {
   private final VanishCheckerSubConfiguration vanish = new VanishCheckerSubConfiguration();
 
   /** Kategori: POIs. */
-  @SpriteSlot(x = 4, y = 0, size = 16)
+  @SpriteSlot(x = 2, y = 6, size = 16)
   private final PoisSubConfiguration pois = new PoisSubConfiguration();
 
   /** Kategori: Widgets (vis/skjul med tast). */

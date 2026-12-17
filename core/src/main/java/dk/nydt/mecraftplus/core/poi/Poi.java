@@ -7,7 +7,7 @@ public enum Poi {
   DEPOT("Gym depot", 0, false),
   DETENTION("Eftersidning", 0, false),
   // Minerne skriver ikke noget i chatten: tidspunktet sættes i menuen. Intervallet er fast.
-  MINE_SCHOOL("PVP mine Skolen", 50, true),
+  MINE_SCHOOL("PVP mine Skolen", 55, true),
   MINE_GYM("PVP mine Gym", 120, true);
 
   private final String title;

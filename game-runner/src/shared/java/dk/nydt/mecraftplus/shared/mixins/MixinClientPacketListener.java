@@ -21,6 +21,7 @@ public abstract class MixinClientPacketListener {
   private void autoFish$onLogin(ClientboundLoginPacket packet, CallbackInfo ci) {
     if (!Minecraft.getInstance().isSameThread()) return;
     dk.nydt.mecraftplus.shared.vanish.VanishRequester.install();
+    dk.nydt.mecraftplus.shared.poi.SignTextReader.install();
     AutoFishController.logAlways("mixin aktiv: login-pakke modtaget (addon-instans: "
         + (MeCraftPlusAddon.instance != null ? "ok" : "MANGLER") + ")");
   }

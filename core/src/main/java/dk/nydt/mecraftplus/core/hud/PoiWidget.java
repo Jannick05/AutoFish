@@ -40,6 +40,9 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
     @SwitchSetting
     private final ConfigProperty<Boolean> mineGym = new ConfigProperty<>(true);
 
+    @SwitchSetting
+    private final ConfigProperty<Boolean> mineBrick = new ConfigProperty<>(true);
+
     /** Om stedet skal vises i widgetten. */
     public boolean shows(Poi poi) {
       return switch (poi) {
@@ -48,6 +51,7 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
         case DETENTION -> this.detention.get();
         case MINE_SCHOOL -> this.mineSchool.get();
         case MINE_GYM -> this.mineGym.get();
+        case MINE_BRICK -> this.mineBrick.get();
       };
     }
   }
@@ -73,6 +77,12 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
   private static Component status(Poi poi, long now) {
     long last = Pois.last(poi);
     if (last == 0L) return Component.text("-", NamedTextColor.DARK_GRAY);
+    if (poi == Poi.MINE_BRICK) {
+      // Efter reset kendes den næste tid først, når man har set skiltet igen.
+      return last > now
+          ? Component.text(Pois.duration(last - now), NamedTextColor.WHITE)
+          : Component.text("-", NamedTextColor.DARK_GRAY);
+    }
     if (poi.mine()) {
       long next = Pois.nextReset(last, poi.cooldownMinutes(), now);
       return Component.text(Pois.duration(next - now), NamedTextColor.WHITE);

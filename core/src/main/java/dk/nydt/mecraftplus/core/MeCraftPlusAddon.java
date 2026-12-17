@@ -27,6 +27,7 @@ public class MeCraftPlusAddon extends LabyAddon<MeCraftPlusConfiguration> {
     dk.nydt.mecraftplus.core.poi.Pois.load();
     this.registerListener(new dk.nydt.mecraftplus.core.poi.PoiChatListener());
     this.labyAPI().hudWidgetRegistry().register(new dk.nydt.mecraftplus.core.hud.PoiWidget());
+    this.registerListener(new dk.nydt.mecraftplus.core.poi.SignPoller());
     this.logger().info("[AutoFish] MeCraft+ aktiveret (forfatter: Nydt)");
   }
 

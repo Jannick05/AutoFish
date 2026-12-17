@@ -8,7 +8,9 @@ public enum Poi {
   DETENTION("Eftersidning", 45, false, 6, 2),
   // Minerne skriver ikke noget i chatten: tidspunktet sættes i menuen. Intervallet er fast.
   MINE_SCHOOL("PVP mine Skolen", 55, true, 0, 7),
-  MINE_GYM("PVP mine Gym", 120, true, 1, 7);
+  MINE_GYM("PVP mine Gym", 120, true, 1, 7),
+  // Aflæses fra et skilt; her gemmes tidspunktet for næste reset.
+  MINE_BRICK("Murstensminen", 0, true, 2, 7);
 
   private final String title;
   private final int cooldownMinutes;
@@ -42,6 +44,7 @@ public enum Poi {
       case DETENTION -> "Efters.";
       case MINE_SCHOOL -> "Skole";
       case MINE_GYM -> "Gym";
+      case MINE_BRICK -> "Mursten";
     };
   }
 

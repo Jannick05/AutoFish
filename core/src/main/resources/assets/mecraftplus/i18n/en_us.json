@@ -727,6 +727,10 @@
         "mineGym": {
           "name": "PVP mine Gym",
           "description": "Viser PVP mine Gym i widgetten."
+        },
+        "mineBrick": {
+          "name": "Murstensminen",
+          "description": "Næste reset aflæses fra minens skilt, når du er i nærheden af det."
         }
       }
     }

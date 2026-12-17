@@ -1,0 +1,21 @@
+minecraft-union-lock 1
+version 1.21.11 1.21.11
+net/minecraft/client/Minecraft 1.21.11
+net/minecraft/client/Minecraft.getInstance()Lnet/minecraft/client/Minecraft; 1.21.11
+net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel; 1.21.11
+net/minecraft/client/multiplayer/ClientLevel 1.21.11
+net/minecraft/core/BlockPos 1.21.11
+net/minecraft/network/chat/Component 1.21.11
+net/minecraft/network/chat/Component.getString()Ljava/lang/String; 1.21.11
+net/minecraft/network/chat/FormattedText 1.21.11
+net/minecraft/network/chat/FormattedText.getString()Ljava/lang/String; 1.21.11
+net/minecraft/world/level/BlockGetter 1.21.11
+net/minecraft/world/level/BlockGetter.getBlockEntity(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 1.21.11
+net/minecraft/world/level/Level 1.21.11
+net/minecraft/world/level/Level.getBlockEntity(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 1.21.11
+net/minecraft/world/level/block/entity/BlockEntity 1.21.11
+net/minecraft/world/level/block/entity/SignBlockEntity 1.21.11
+net/minecraft/world/level/block/entity/SignBlockEntity.getBackText()Lnet/minecraft/world/level/block/entity/SignText; 1.21.11
+net/minecraft/world/level/block/entity/SignBlockEntity.getFrontText()Lnet/minecraft/world/level/block/entity/SignText; 1.21.11
+net/minecraft/world/level/block/entity/SignText 1.21.11
+net/minecraft/world/level/block/entity/SignText.getMessage(IZ)Lnet/minecraft/network/chat/Component; 1.21.11

@@ -11,11 +11,20 @@ import net.labymod.api.client.component.format.NamedTextColor;
 import net.labymod.api.client.gui.hud.hudwidget.background.BackgroundHudWidget;
 import net.labymod.api.client.gui.hud.position.HudSize;
 import net.labymod.api.client.gui.screen.ScreenContext;
+import net.labymod.api.client.gui.screen.widget.widgets.input.SwitchWidget.SwitchSetting;
+import net.labymod.api.configuration.loader.property.ConfigProperty;
 
 /** Viser, hvornår stederne sidst blev røvet, og hvornår de er klar igen. */
 public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
   /** Indstillinger for widgetten (LabyMods egen klasse er abstrakt og kan ikke oprettes). */
-  public static class Config extends BackgroundHudWidget.BackgroundHudWidgetConfig {}
+  public static class Config extends BackgroundHudWidget.BackgroundHudWidgetConfig {
+    @SwitchSetting
+    private final ConfigProperty<Boolean> icons = new ConfigProperty<>(true);
+
+    public ConfigProperty<Boolean> icons() {
+      return this.icons;
+    }
+  }
 
 
   public PoiWidget() {
@@ -27,8 +36,9 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
   public void render(RenderPhase phase, ScreenContext context, boolean editor, HudSize size) {
     List<Line> lines = new ArrayList<>();
     long now = System.currentTimeMillis();
+    boolean icons = this.config.icons().get();
     for (Poi poi : Poi.values()) {
-      lines.add(new Line(null, Component.text(poi.title() + ": ", NamedTextColor.GRAY).append(status(poi, now))));
+      lines.add(new Line(icons ? Icons.glyph(poi.iconX(), poi.iconY()) : null, Component.text(poi.title() + ": ", NamedTextColor.GRAY).append(status(poi, now))));
     }
     renderLines(phase, context, editor, size, lines, false, -1f);
   }

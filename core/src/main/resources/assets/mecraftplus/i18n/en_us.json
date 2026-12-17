@@ -647,7 +647,11 @@
       },
       "pois": {
         "name": "POIs",
-        "description": "Viser røverier og PVP-minernes næste reset."
+        "description": "Viser røverier og PVP-minernes næste reset.",
+        "icons": {
+          "name": "Ikoner",
+          "description": "Viser et lille ikon foran hver linje."
+        }
       }
     }
   }

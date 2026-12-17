@@ -43,7 +43,17 @@ public class PoiShare {
   private record Remote(MineScanner.Count count, long received) {}
 
   private static final Map<Poi, Remote> COUNTS = new ConcurrentHashMap<>();
+  /** Venner, der har sendt noget for nylig, altså har addonet og er på MeCraft. */
+  private static final Map<UUID, Long> ADDON_FRIENDS = new ConcurrentHashMap<>();
   private int ticks = 0;
+
+  /** Om spilleren skal gløde: indstillingen er slået til, og det er en ven med addonet. */
+  public static boolean glows(UUID player) {
+    Long seen = ADDON_FRIENDS.get(player);
+    if (seen == null || System.currentTimeMillis() - seen > COUNT_TTL_MS) return false;
+    MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
+    return addon != null && addon.configuration().friendGlow().get() && onMecraft();
+  }
 
   /** En vens tælling af minen, eller null hvis ingen ven er ved den lige nu. */
   static MineScanner.Count remote(Poi poi) {
@@ -52,12 +62,14 @@ public class PoiShare {
     return remote.count();
   }
 
+  /** Om vi deler og modtager POI-oplysninger. */
   private static boolean active() {
+    return onMecraft() && MeCraftPlusAddon.instance.configuration().pois().share().get();
+  }
+
+  private static boolean onMecraft() {
     MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
-    if (addon == null || !addon.configuration().enabled().get()
-        || !addon.configuration().pois().share().get()) {
-      return false;
-    }
+    if (addon == null || !addon.configuration().enabled().get()) return false;
     ServerData server = Laby.labyAPI().serverController().getCurrentServerData();
     return server != null && server.address() != null
         && server.address().getHost().toLowerCase(Locale.ROOT).contains("mecraft");
@@ -90,19 +102,20 @@ public class PoiShare {
       MineScanner.Count count = MineScanner.local(poi);
       if (count != null) message.mines.put(poi.name(), count);
     }
-    if (message.times.isEmpty() && message.mines.isEmpty()) return;
+    // Sendes også, når den er tom: så ved vennerne, at man har addonet.
     session.sendCustomPayload(KEY, friends,
         GSON.toJson(message).getBytes(java.nio.charset.StandardCharsets.UTF_8));
   }
 
   @Subscribe
   public void onReceive(LabyConnectBroadcastEvent event) {
-    if (event.action() != LabyConnectBroadcastEvent.Action.RECEIVE || !KEY.equals(event.getKey()) || !active()) {
+    if (event.action() != LabyConnectBroadcastEvent.Action.RECEIVE || !KEY.equals(event.getKey()) || !onMecraft()) {
       return;
     }
     LabyConnectSession session = session();
     if (session == null || session.getFriend(event.getSender()) == null) return;
-    apply(event.getPayload());
+    ADDON_FRIENDS.put(event.getSender(), System.currentTimeMillis());
+    if (active()) apply(event.getPayload());
   }
 
   private static void apply(JsonElement payload) {

@@ -25,6 +25,11 @@ public class MeCraftPlusConfiguration extends AddonConfig {
   @SpriteSlot(x = 7, y = 0, size = 16)
   private final ConfigProperty<Boolean> autoUpdate = new ConfigProperty<>(true);
 
+  /** Venner på LabyMod, der også har addonet, får et glow-omrids. */
+  @SwitchSetting
+  @SpriteSlot(x = 3, y = 7, size = 16)
+  private final ConfigProperty<Boolean> friendGlow = new ConfigProperty<>(false);
+
   /** Kategori: AutoFish. */
   @SpriteSlot(x = 1, y = 0, size = 16)
   private final AutoFishSubConfiguration autofish = new AutoFishSubConfiguration();
@@ -52,6 +57,10 @@ public class MeCraftPlusConfiguration extends AddonConfig {
   @Override
   public ConfigProperty<Boolean> enabled() {
     return this.enabled;
+  }
+
+  public ConfigProperty<Boolean> friendGlow() {
+    return this.friendGlow;
   }
 
   public ConfigProperty<Boolean> autoUpdate() {

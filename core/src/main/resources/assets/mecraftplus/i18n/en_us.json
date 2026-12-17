@@ -614,6 +614,10 @@
           "name": "Del med venner",
           "description": "Deler POI-tider og mineindhold med dine LabyMod-venner, der også har MeCraft+. Kun på MeCraft. Venner kan se, når du er ved en mine."
         }
+      },
+      "friendGlow": {
+        "name": "Glow på venner med addonet",
+        "description": "LabyMod-venner med MeCraft+ får et omrids, også gennem vægge. Vennen skal have Del med venner slået til. Kun på MeCraft."
       }
     },
     "hudWidget": {

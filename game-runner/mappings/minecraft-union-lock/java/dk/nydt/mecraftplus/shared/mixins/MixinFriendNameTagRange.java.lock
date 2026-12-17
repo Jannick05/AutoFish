@@ -1,8 +1,13 @@
 minecraft-union-lock 1
 version 1.21.11 1.21.11
+net/minecraft/client/Minecraft 1.21.11
+net/minecraft/client/Minecraft.getInstance()Lnet/minecraft/client/Minecraft; 1.21.11
+net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer; 1.21.11
+net/minecraft/client/player/LocalPlayer 1.21.11
 net/minecraft/client/renderer/entity/LivingEntityRenderer 1.21.11
 net/minecraft/client/renderer/entity/LivingEntityRenderer.shouldShowName(Lnet/minecraft/world/entity/LivingEntity;D)Z 1.21.11
 net/minecraft/world/entity/Entity 1.21.11
+net/minecraft/world/entity/Entity.distanceTo(Lnet/minecraft/world/entity/Entity;)F 1.21.11
 net/minecraft/world/entity/Entity.getUUID()Ljava/util/UUID; 1.21.11
 net/minecraft/world/entity/Entity.isDiscrete()Z 1.21.11
 net/minecraft/world/entity/LivingEntity 1.21.11

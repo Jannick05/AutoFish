@@ -17,6 +17,7 @@ net/minecraft/gizmos/GizmoStyle.stroke(I)Lnet/minecraft/gizmos/GizmoStyle; 1.21.
 net/minecraft/gizmos/Gizmos 1.21.11
 net/minecraft/gizmos/Gizmos.cuboid(Lnet/minecraft/world/phys/AABB;Lnet/minecraft/gizmos/GizmoStyle;)Lnet/minecraft/gizmos/GizmoProperties; 1.21.11
 net/minecraft/world/entity/Entity 1.21.11
+net/minecraft/world/entity/Entity.distanceTo(Lnet/minecraft/world/entity/Entity;)F 1.21.11
 net/minecraft/world/entity/Entity.getBoundingBox()Lnet/minecraft/world/phys/AABB; 1.21.11
 net/minecraft/world/entity/Entity.getPosition(F)Lnet/minecraft/world/phys/Vec3; 1.21.11
 net/minecraft/world/entity/Entity.getUUID()Ljava/util/UUID; 1.21.11

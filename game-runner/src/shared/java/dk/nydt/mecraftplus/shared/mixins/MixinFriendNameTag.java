@@ -25,14 +25,15 @@ public abstract class MixinFriendNameTag {
       CallbackInfo ci) {
     Minecraft minecraft = Minecraft.getInstance();
     if (!(entity instanceof Player player) || player == minecraft.player || minecraft.player == null) return;
-    boolean esp = PoiShare.esp(player.getUUID());
-    if (esp || PoiShare.seesThrough(player.getUUID())) state.isDiscrete = false;
+    double distance = minecraft.player.distanceTo(player);
+    boolean esp = PoiShare.esp(player.getUUID(), distance);
+    if (esp || PoiShare.seesThrough(player.getUUID(), distance)) state.isDiscrete = false;
     if (!esp) return;
 
     int health = (int) Math.ceil(player.getHealth() + player.getAbsorptionAmount());
     Component name = state.nameTag != null ? state.nameTag : player.getDisplayName();
     state.nameTag = Component.empty().append(name)
-        .append(Component.literal(" §7" + Math.round(minecraft.player.distanceTo(player)) + " m §c"
+        .append(Component.literal(" §7" + Math.round(distance) + " m §c"
             + health + " ❤"));
     if (state.nameTagAttachment == null) {
       state.nameTagAttachment = player.getAttachments()

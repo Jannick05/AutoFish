@@ -1,5 +1,6 @@
 package dk.nydt.mecraftplus.core.config;
 
+import net.labymod.api.client.gui.screen.widget.widgets.input.SliderWidget.SliderSetting;
 import net.labymod.api.client.gui.screen.widget.widgets.input.SwitchWidget.SwitchSetting;
 import net.labymod.api.configuration.loader.Config;
 import net.labymod.api.configuration.loader.annotation.SpriteSlot;
@@ -25,6 +26,15 @@ public class FriendsSubConfiguration extends Config {
 
   public ConfigProperty<Boolean> friendEsp() {
     return this.friendEsp;
+  }
+
+  /** Hvor langt væk (blokke) ESP og visning gennem vægge virker. 0 = ingen grænse. */
+  @SliderSetting(min = 0, max = 256, steps = 8)
+  @SpriteSlot(x = 0, y = 6, size = 16)
+  private final ConfigProperty<Integer> distance = new ConfigProperty<>(0);
+
+  public ConfigProperty<Integer> distance() {
+    return this.distance;
   }
 
   public ConfigProperty<Boolean> share() {

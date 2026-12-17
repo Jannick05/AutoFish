@@ -22,7 +22,8 @@ public abstract class MixinFriendBox {
     Minecraft minecraft = Minecraft.getInstance();
     if (minecraft.level == null) return;
     for (Player player : minecraft.level.players()) {
-      if (player == minecraft.player || player.isInvisible() || !PoiShare.esp(player.getUUID())) continue;
+      if (player == minecraft.player || player.isInvisible() || minecraft.player == null
+          || !PoiShare.esp(player.getUUID(), minecraft.player.distanceTo(player))) continue;
       // Boksen flyttes hen til den udjævnede position, så den følger modellen mellem ticks.
       Gizmos.cuboid(player.getBoundingBox()
               .move(player.getPosition(partialTick).subtract(player.position())),

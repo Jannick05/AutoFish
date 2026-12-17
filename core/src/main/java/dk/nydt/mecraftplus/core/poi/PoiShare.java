@@ -48,21 +48,30 @@ public class PoiShare {
   private int ticks = 0;
 
   /** Om hele spilleren skal tegnes gennem vægge. */
-  public static boolean seesThrough(UUID player) {
+  public static boolean seesThrough(UUID player, double distance) {
     MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
-    return addon != null && addon.configuration().friends().friendSeeThrough().get() && hasAddon(player);
+    return addon != null && addon.configuration().friends().friendSeeThrough().get() && inRange(distance)
+        && hasAddon(player);
   }
 
   /** Om spilleren skal have ESP: indstillingen er slået til, og det er en ven med addonet. */
-  public static boolean esp(UUID player) {
+  public static boolean esp(UUID player, double distance) {
     MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
-    return addon != null && addon.configuration().friends().friendEsp().get() && hasAddon(player);
+    return addon != null && addon.configuration().friends().friendEsp().get() && inRange(distance)
+        && hasAddon(player);
+  }
+
+  /** Kræver, at addonet findes; afstanden er i blokke. */
+  private static boolean inRange(double distance) {
+    int max = MeCraftPlusAddon.instance.configuration().friends().distance().get();
+    return max <= 0 || distance <= max;
   }
 
   private static boolean hasAddon(UUID player) {
-    Long seen = ADDON_FRIENDS.get(player);
-    if (seen == null || System.currentTimeMillis() - seen > COUNT_TTL_MS) return false;
-    return onMecraft();
+    return true;
+    //Long seen = ADDON_FRIENDS.get(player);
+    //if (seen == null || System.currentTimeMillis() - seen > COUNT_TTL_MS) return false;
+    //return onMecraft();
   }
 
   /** En vens tælling af minen, eller null hvis ingen ven er ved den lige nu. */

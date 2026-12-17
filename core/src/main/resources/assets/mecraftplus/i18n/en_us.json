@@ -625,6 +625,10 @@
         "friendEsp": {
           "name": "ESP på venner",
           "description": "Boks, navn, afstand og liv på venner med MeCraft+, også gennem vægge."
+        },
+        "distance": {
+          "name": "Afstand",
+          "description": "Hvor mange blokke væk ESP og visning gennem vægge virker. 0 = ingen grænse."
         }
       }
     },

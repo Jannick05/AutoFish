@@ -20,11 +20,12 @@ public abstract class MixinMinecraftKeepFriends {
   @Inject(method = "tick", at = @At("TAIL"), require = 0)
   private void mecraftPlus$keepFriendsVisible(CallbackInfo ci) {
     Minecraft minecraft = (Minecraft) (Object) this;
-    if (minecraft.level == null) return;
+    if (minecraft.level == null || minecraft.player == null) return;
     long now = TimeUtil.getCurrentTimeMillis();
     for (Player player : minecraft.level.players()) {
       if (player != minecraft.player && (Object) player instanceof CullTarget target
-          && (PoiShare.seesThrough(player.getUUID()) || PoiShare.esp(player.getUUID()))) {
+          && (PoiShare.seesThrough(player.getUUID(), minecraft.player.distanceTo(player))
+              || PoiShare.esp(player.getUUID(), minecraft.player.distanceTo(player)))) {
         target.labyclient$setCullingResult(true, now);
       }
     }

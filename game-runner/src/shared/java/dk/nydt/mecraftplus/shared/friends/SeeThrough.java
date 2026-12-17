@@ -21,7 +21,7 @@ public final class SeeThrough {
       return false;
     }
     return minecraft.level.getEntity(avatar.id) instanceof Player player && player != minecraft.player
-        && PoiShare.seesThrough(player.getUUID())
+        && PoiShare.seesThrough(player.getUUID(), minecraft.player.distanceTo(player))
         // Uden en væg imellem tegnes spilleren normalt; ellers males baggrunden hen over modellen.
         && !minecraft.player.hasLineOfSight(player);
   }

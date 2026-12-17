@@ -27,6 +27,7 @@ public final class MineBlockReader implements MineScanner.Reader {
     int lapis = 0;
     int diamond = 0;
     int emerald = 0;
+    int bricks = 0;
     int mine = 0;
     int other = 0;
     for (BlockPos pos : BlockPos.betweenClosed(x1, y1, z1, x2, y2, z2)) {
@@ -35,6 +36,7 @@ public final class MineBlockReader implements MineScanner.Reader {
         air++;
         continue;
       }
+      if (state.is(Blocks.BRICKS)) bricks++;
       if (state.is(Blocks.LAPIS_ORE) || state.is(Blocks.DEEPSLATE_LAPIS_ORE)) {
         lapis++;
         mine++;
@@ -50,6 +52,6 @@ public final class MineBlockReader implements MineScanner.Reader {
         other++;
       }
     }
-    return new MineScanner.Count(air, lapis, diamond, emerald, mine, other);
+    return new MineScanner.Count(air, lapis, diamond, emerald, bricks, mine, other);
   }
 }

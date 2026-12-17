@@ -11,7 +11,7 @@ import net.labymod.api.event.client.lifecycle.GameTickEvent;
  */
 public class MineScanner {
   /** Antal blokke i kassen. mine = minernes egne blokke; other = alt andet end luft. */
-  public record Count(int air, int lapis, int diamond, int emerald, int mine, int other) {}
+  public record Count(int air, int lapis, int diamond, int emerald, int bricks, int mine, int other) {}
 
   /** Spil-delen: tæller blokkene mellem to hjørner, eller null hvis området ikke er indlæst. */
   public interface Reader {
@@ -21,6 +21,7 @@ public class MineScanner {
   public static volatile Reader reader;
   private static volatile Count school;
   private static volatile Count gym;
+  private static volatile Count brick;
   private int ticks = 0;
 
   /** Seneste tælling, eller null når man ikke er i nærheden af minen. */
@@ -32,6 +33,11 @@ public class MineScanner {
     return gym;
   }
 
+  /** Murstensminen: kun antallet af mursten bruges; luft siger ikke noget her. */
+  public static Count brick() {
+    return brick;
+  }
+
   @Subscribe
   public void onTick(GameTickEvent event) {
     if (event.phase() != Phase.POST || ++this.ticks < 10) return;
@@ -41,10 +47,12 @@ public class MineScanner {
     if (addon == null || current == null || !addon.configuration().enabled().get()) {
       school = null;
       gym = null;
+      brick = null;
       return;
     }
     school = mineOnly(current.count(126, 24, -30, 131, 31, -19));
     gym = mineOnly(current.count(-247, 45, 109, -240, 54, 115));
+    brick = current.count(-165, 54, 179, -156, 67, 181);
   }
 
   /** Består kassen mest af andre blokke, er det ikke minen (fx en anden verden). */

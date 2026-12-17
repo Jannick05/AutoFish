@@ -85,6 +85,11 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
 
   /** Indholdet af en PVP-mine, når man er i nærheden af den. */
   private Component contents(Poi poi) {
+    if (poi == Poi.MINE_BRICK) {
+      MineScanner.Count bricks = MineScanner.brick();
+      if (bricks == null || bricks.bricks() == 0 || !this.config.mineContents()) return Component.empty();
+      return Component.text(" B:" + bricks.bricks(), NamedTextColor.RED);
+    }
     MineScanner.Count count = switch (poi) {
       case MINE_SCHOOL -> MineScanner.school();
       case MINE_GYM -> MineScanner.gym();

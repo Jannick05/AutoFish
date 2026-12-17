@@ -1,6 +1,7 @@
 package dk.nydt.mecraftplus.shared.mixins;
 
 import dk.nydt.mecraftplus.core.poi.PoiShare;
+import dk.nydt.mecraftplus.shared.friends.PrefixColor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.debug.DebugRenderer;
@@ -27,7 +28,7 @@ public abstract class MixinFriendBox {
       // Boksen flyttes hen til den udjævnede position, så den følger modellen mellem ticks.
       Gizmos.cuboid(player.getBoundingBox()
               .move(player.getPosition(partialTick).subtract(player.position())),
-          GizmoStyle.stroke(0xFF55FF55)).setAlwaysOnTop();
+          GizmoStyle.stroke(PrefixColor.of(player))).setAlwaysOnTop();
     }
   }
 }

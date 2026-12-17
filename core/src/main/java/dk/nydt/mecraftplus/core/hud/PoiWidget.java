@@ -76,13 +76,14 @@ public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
 
   private static Component status(Poi poi, long now) {
     long last = Pois.last(poi);
-    if (last == 0L) return Component.text("-", NamedTextColor.DARK_GRAY);
     if (poi == Poi.MINE_BRICK) {
-      // Efter reset kendes den næste tid først, når man har set skiltet igen.
-      return last > now
-          ? Component.text(Pois.duration(last - now), NamedTextColor.WHITE)
+      // Tiden er tilfældig: efter et reset kendes den næste først, når man har set skiltet igen.
+      long reset = Pois.brickReset(last, java.time.ZonedDateTime.now());
+      return reset > now
+          ? Component.text(Pois.duration(reset - now), NamedTextColor.WHITE)
           : Component.text("-", NamedTextColor.DARK_GRAY);
     }
+    if (last == 0L) return Component.text("-", NamedTextColor.DARK_GRAY);
     if (poi.mine()) {
       long next = Pois.nextReset(last, poi.cooldownMinutes(), now);
       return Component.text(Pois.duration(next - now), NamedTextColor.WHITE);

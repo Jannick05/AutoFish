@@ -82,6 +82,22 @@ public final class Pois {
     return CLOCK.format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()));
   }
 
+  /** Murstensminen resetter ikke mellem kl. 00 og 10. */
+  private static final int NIGHT_ENDS = 10;
+
+  /**
+   * Murstensminens næste reset: tiden fra skiltet, men aldrig midt om natten, hvor det bliver kl. 10.
+   * Returnerer 0, hvis den næste tid ikke kendes.
+   */
+  public static long brickReset(long signTime, ZonedDateTime now) {
+    ZonedDateTime opening = now.with(LocalTime.of(NIGHT_ENDS, 0));
+    if (now.getHour() < NIGHT_ENDS) return opening.toInstant().toEpochMilli();
+    if (signTime <= now.toInstant().toEpochMilli()) return 0L;
+    ZonedDateTime next = Instant.ofEpochMilli(signTime).atZone(now.getZone());
+    if (next.getHour() < NIGHT_ENDS) next = next.with(LocalTime.of(NIGHT_ENDS, 0));
+    return next.toInstant().toEpochMilli();
+  }
+
   /** Næste reset efter nu, når der resættes med fast interval. */
   public static long nextReset(long last, int intervalMinutes, long now) {
     long step = intervalMinutes * 60_000L;

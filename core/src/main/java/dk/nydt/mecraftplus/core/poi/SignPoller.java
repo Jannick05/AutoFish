@@ -27,18 +27,16 @@ public class SignPoller {
   private static final Pattern CLOCK = Pattern.compile("Kl\\.?\\s*(\\d{1,2}):(\\d{2})(?::(\\d{2}))?");
 
   public static volatile Reader reader;
-  private int ticks = 0;
-
   @Subscribe
   public void onTick(GameTickEvent event) {
-    if (event.phase() != Phase.POST || ++this.ticks < 20) return;
-    this.ticks = 0;
+    // Hvert tick: tiden er tilfældig og kan ændre sig når som helst.
+    if (event.phase() != Phase.POST) return;
     MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
     Reader current = reader;
     if (addon == null || current == null || !addon.configuration().enabled().get()) return;
     long next = parse(current.read(X, Y, Z), ZonedDateTime.now());
-    // Gem kun, når tiden er en anden end den, vi har (skiltet opdaterer hvert sekund).
-    if (next > 0L && Math.abs(next - Pois.last(Poi.MINE_BRICK)) > 2_000L) Pois.record(Poi.MINE_BRICK, next);
+    // Gem kun, når tiden er en anden end den, vi har.
+    if (next > 0L && next != Pois.last(Poi.MINE_BRICK)) Pois.record(Poi.MINE_BRICK, next);
   }
 
   /** Næste reset i millisekunder ud fra skiltets linjer, eller 0 hvis det ikke er minens skilt. */

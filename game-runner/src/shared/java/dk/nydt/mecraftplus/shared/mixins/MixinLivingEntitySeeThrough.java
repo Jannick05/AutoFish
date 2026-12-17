@@ -28,7 +28,9 @@ public abstract class MixinLivingEntitySeeThrough {
     // Usynlige spillere forbliver usynlige.
     if (!visible || minecraft.level == null || !(state instanceof AvatarRenderState avatar)) return;
     if (minecraft.level.getEntity(avatar.id) instanceof Player player && player != minecraft.player
-        && PoiShare.seesThrough(player.getUUID())) {
+        && PoiShare.seesThrough(player.getUUID())
+        // Uden en væg imellem tegnes spilleren normalt; ellers males baggrunden hen over modellen.
+        && minecraft.player != null && !minecraft.player.hasLineOfSight(player)) {
       cir.setReturnValue(RenderTypes.textSeeThrough(((LivingEntityRenderer) (Object) this).getTextureLocation(state)));
     }
   }

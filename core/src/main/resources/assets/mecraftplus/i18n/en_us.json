@@ -618,6 +618,10 @@
       "friendGlow": {
         "name": "Glow på venner med addonet",
         "description": "LabyMod-venner med MeCraft+ får et omrids, også gennem vægge. Vennen skal have Del med venner slået til. Kun på MeCraft."
+      },
+      "friendSeeThrough": {
+        "name": "Vis venner gennem vægge",
+        "description": "Tegner hele personen gennem vægge for LabyMod-venner med MeCraft+. Vennen skal have Del med venner slået til. Kun på MeCraft."
       }
     },
     "hudWidget": {

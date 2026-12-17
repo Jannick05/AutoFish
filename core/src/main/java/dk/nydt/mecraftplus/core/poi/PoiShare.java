@@ -49,10 +49,20 @@ public class PoiShare {
 
   /** Om spilleren skal gløde: indstillingen er slået til, og det er en ven med addonet. */
   public static boolean glows(UUID player) {
+    MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
+    return addon != null && addon.configuration().friendGlow().get() && hasAddon(player);
+  }
+
+  /** Om hele spilleren skal tegnes gennem vægge. */
+  public static boolean seesThrough(UUID player) {
+    MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
+    return addon != null && addon.configuration().friendSeeThrough().get() && hasAddon(player);
+  }
+
+  private static boolean hasAddon(UUID player) {
     Long seen = ADDON_FRIENDS.get(player);
     if (seen == null || System.currentTimeMillis() - seen > COUNT_TTL_MS) return false;
-    MeCraftPlusAddon addon = MeCraftPlusAddon.instance;
-    return addon != null && addon.configuration().friendGlow().get() && onMecraft();
+    return onMecraft();
   }
 
   /** En vens tælling af minen, eller null hvis ingen ven er ved den lige nu. */

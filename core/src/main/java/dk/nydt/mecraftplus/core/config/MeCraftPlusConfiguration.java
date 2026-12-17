@@ -30,6 +30,11 @@ public class MeCraftPlusConfiguration extends AddonConfig {
   @SpriteSlot(x = 3, y = 7, size = 16)
   private final ConfigProperty<Boolean> friendGlow = new ConfigProperty<>(false);
 
+  /** Hele modellen af venner med addonet tegnes gennem vægge. */
+  @SwitchSetting
+  @SpriteSlot(x = 3, y = 0, size = 16)
+  private final ConfigProperty<Boolean> friendSeeThrough = new ConfigProperty<>(false);
+
   /** Kategori: AutoFish. */
   @SpriteSlot(x = 1, y = 0, size = 16)
   private final AutoFishSubConfiguration autofish = new AutoFishSubConfiguration();
@@ -61,6 +66,10 @@ public class MeCraftPlusConfiguration extends AddonConfig {
 
   public ConfigProperty<Boolean> friendGlow() {
     return this.friendGlow;
+  }
+
+  public ConfigProperty<Boolean> friendSeeThrough() {
+    return this.friendSeeThrough;
   }
 
   public ConfigProperty<Boolean> autoUpdate() {

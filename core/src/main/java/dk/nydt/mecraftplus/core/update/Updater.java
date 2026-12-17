@@ -99,14 +99,13 @@ public final class Updater {
 
   /** Tjekker GitHub og henter en nyere version. Ved afslutning vises ingen besked (spillet lukker). */
   private static void check(boolean announceResult) {
+    long local = localStamp();
+    long pending = readPendingStamp();
+    // En allerede hentet version beholdes, men der ledes stadig efter en endnu nyere.
+    boolean waiting = pending > local;
+    if (!waiting) deletePending();
+    long newest = Math.max(local, pending);
     try {
-      long local = localStamp();
-      long pending = readPendingStamp();
-      if (pending > local) {
-        if (announceResult) announce();
-        return;
-      }
-      deletePending();
 
       HttpClient client = HttpClient.newBuilder()
           .followRedirects(HttpClient.Redirect.NORMAL)
@@ -114,9 +113,11 @@ public final class Updater {
           .build();
       JsonObject release = JsonParser.parseString(getText(client, LATEST)).getAsJsonObject();
       String tag = release.get("tag_name").getAsString();
-      if (!tag.startsWith("build-")) return;
-      long remote = Long.parseLong(tag.substring("build-".length()));
-      if (remote <= local) return;
+      long remote = tag.startsWith("build-") ? Long.parseLong(tag.substring("build-".length())) : 0L;
+      if (remote <= newest) {
+        if (waiting && announceResult) announce();
+        return;
+      }
 
       String jarUrl = null;
       String hashUrl = null;
@@ -151,6 +152,7 @@ public final class Updater {
       if (announceResult) announce();
     } catch (IOException | RuntimeException | InterruptedException e) {
       LOGGER.warn("[MeCraft+] Kunne ikke tjekke efter opdatering: " + e);
+      if (waiting && announceResult) announce();
     }
   }
 

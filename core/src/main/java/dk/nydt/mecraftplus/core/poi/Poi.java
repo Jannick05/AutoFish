@@ -2,10 +2,10 @@ package dk.nydt.mecraftplus.core.poi;
 
 /** Stederne under POIs. */
 public enum Poi {
-  // Cooldown i minutter, til stedet kan røves igen. 0 = ikke kendt endnu.
-  BANK("Banken", 0, false),
-  DEPOT("Gym depot", 0, false),
-  DETENTION("Eftersidning", 0, false),
+  // Cooldown i minutter, til stedet kan røves igen. Minerne: resetinterval.
+  BANK("Banken", 45, false),
+  DEPOT("Gym depot", 45, false),
+  DETENTION("Eftersidning", 45, false),
   // Minerne skriver ikke noget i chatten: tidspunktet sættes i menuen. Intervallet er fast.
   MINE_SCHOOL("PVP mine Skolen", 55, true),
   MINE_GYM("PVP mine Gym", 120, true);

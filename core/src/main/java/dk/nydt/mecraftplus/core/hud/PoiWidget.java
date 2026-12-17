@@ -13,10 +13,13 @@ import net.labymod.api.client.gui.hud.position.HudSize;
 import net.labymod.api.client.gui.screen.ScreenContext;
 
 /** Viser, hvornår stederne sidst blev røvet, og hvornår de er klar igen. */
-public class PoiWidget extends RowHudWidget<BackgroundHudWidget.BackgroundHudWidgetConfig> {
+public class PoiWidget extends RowHudWidget<PoiWidget.Config> {
+  /** Indstillinger for widgetten (LabyMods egen klasse er abstrakt og kan ikke oprettes). */
+  public static class Config extends BackgroundHudWidget.BackgroundHudWidgetConfig {}
+
 
   public PoiWidget() {
-    super("pois", BackgroundHudWidget.BackgroundHudWidgetConfig.class);
+    super("pois", Config.class);
     this.setIcon(Icons.glyph(2, 6));
   }
 
